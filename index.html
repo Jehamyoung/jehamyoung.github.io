@@ -466,23 +466,54 @@ main:has(#home:not([hidden])){display:grid;align-content:center}
 footer{position:relative}
 footer:has(#encore:not([hidden])) .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:120px}
 footer #contact{justify-content:flex-end}
-#encore{--size:clamp(74px,5.9vw,84px);--portrait-height:calc(var(--size) * 1.4337);position:absolute;bottom:0;left:0;right:0;display:grid;justify-items:center;pointer-events:none;z-index:3;user-select:none;-webkit-user-select:none}
+#encore{--size:clamp(90px,7.45vw,106px);--portrait-height:calc(var(--size) * 1.17);--lifted:calc(var(--size) * 1.39);position:absolute;bottom:0;left:0;right:0;display:grid;justify-items:center;pointer-events:none;z-index:3;user-select:none;-webkit-user-select:none}
 :root[data-trip] #encore{visibility:hidden}
-#peek{display:block;width:var(--size);pointer-events:auto;outline-offset:2px;border-radius:48% 48% 4px 4px;-webkit-touch-callout:none;touch-action:manipulation}
-#peek .portrait{width:100%;height:auto;overflow:hidden}
+#peek{display:block;position:relative;width:var(--size);height:var(--portrait-height);pointer-events:auto;outline-offset:2px;border-radius:48% 48% 4px 4px;-webkit-touch-callout:none;touch-action:manipulation}
+#peek .portrait{position:absolute;bottom:0;left:0;width:100%;height:auto;overflow:hidden;pointer-events:none}
+.portrait .bubu,.portrait .sprouts,.portrait .eye-right,.portrait .eye-wink,.portrait .eye-star,.portrait .cheeks,.portrait .little-smile,.portrait .big-smile,.portrait .little-heart{transform-box:fill-box;transform-origin:center}
+.portrait .bubu{transform-origin:50% 69%;transform:translateY(131px)}
+.portrait .sprouts{transform-origin:50% 100%}
+.portrait .glimmers,.portrait .love,.portrait .eye-wink,.portrait .big-smile{opacity:0}
+.portrait .big-smile{transform-origin:50% 4%;transform:scale(.69,.14)}
+.portrait .eye-wink{transform:scale(.82,.2)}
+.portrait .little-heart{transform-origin:50% 85%}
+#peek[data-mood=wink] .bubu{transform:translateY(101px) rotate(-6deg)}
+#peek[data-mood=wink] .eye-right{opacity:0;transform:scaleY(.05)}
+#peek[data-mood=wink] .eye-wink{opacity:1;transform:scale(1)}
+#peek:is([data-mood=wink],[data-mood=love]) .eye-star{opacity:0;transform:scale(.42)}
+#peek[data-mood=cheer] .bubu{transform:translateY(35px)}
+#peek[data-mood=cheer] .little-smile{opacity:0;transform:scale(.9,.45)}
+#peek[data-mood=cheer] .big-smile{opacity:1;transform:scale(1)}
+#peek[data-mood=cheer] .cheeks{transform:translateY(-13px)}
+#peek[data-mood=love] .bubu{transform:translateY(40px) rotate(3deg)}
+#peek[data-mood=love] .glimmers,#peek[data-mood=love] .love{opacity:1}
+#peek[data-mood=love] .little-smile{transform:translateY(-10px) scale(.88)}
+@media(prefers-reduced-motion:no-preference){
+ .portrait .bubu{transition:transform .48s cubic-bezier(.2,.82,.3,1.28)}
+ .portrait .eye-right,.portrait .eye-wink,.portrait .eye-star,.portrait .cheeks,.portrait .glimmers,.portrait .little-smile,.portrait .love{transition:transform .17s ease-in-out,opacity .13s ease-in-out}
+ .portrait .big-smile{transition:transform .26s cubic-bezier(.23,.69,.35,1.25),opacity .12s}
+ #peek[data-mood=wink] .eye-wink{transition-delay:85ms}
+ #peek[data-mood=cheer] .big-smile{transition-delay:75ms}
+ #peek[data-mood=cheer] .eye-star{animation:starlit .69s .09s ease-in-out 2}
+ #peek[data-mood=love] .little-heart{animation:heart-beat .64s .14s ease-in-out 2}
+ #peek[data-mood=cheer] .sprouts,#peek[data-mood=wink] .sprouts,#peek[data-mood=love] .sprouts{animation:leaf-sway .77s cubic-bezier(.33,0,.27,1)}
+}
+@keyframes leaf-sway{0%,100%{transform:rotate(0)}31%{transform:rotate(7deg)}67%{transform:rotate(-4deg)}}
+@keyframes starlit{0%,100%{transform:scale(1)}47%{transform:scale(.8) rotate(17deg)}73%{transform:scale(1.05) rotate(-5deg)}}
+@keyframes heart-beat{0%,100%{transform:scale(1)}35%{transform:scale(1.12)}64%{transform:scale(.98)}80%{transform:scale(1.04)}}
 .foot-stars{width:174px;position:absolute;bottom:calc(var(--portrait-height) * .55);opacity:0;color:var(--accent)}
 .foot-stars circle,.foot-stars use:nth-child(2){fill:var(--warm);color:var(--warm)}
 .foot-stars svg{width:100%;overflow:visible}
 .foot-stars use{transform-box:fill-box;transform-origin:center}
 #peek:focus-visible~.foot-stars{opacity:1}
 @media(hover:hover){#peek:hover~.foot-stars{opacity:1}}
-#lightsticks{position:absolute;bottom:calc(var(--portrait-height) + 9px);height:32px;width:0}
+#lightsticks{position:absolute;bottom:calc(var(--lifted) + 9px);height:32px;width:0}
 #lightsticks i{position:absolute;bottom:0;left:-3px;width:6px;height:32px;transform-origin:50% 110%;transform:translate(var(--x),var(--y)) rotate(var(--lean));opacity:0}
 #lightsticks i:before,#lightsticks i:after{content:"";position:absolute;display:block;left:0;right:0}
 #lightsticks i:before{top:0;height:23px;border-radius:6px 6px 3px 3px;background:linear-gradient(90deg,#3581ff,#b5f9ff 42%,#77dbff 68%,#3c7dff);box-shadow:0 0 0 1px #2965ee,0 0 8px 1px #2986ff88,0 0 13px 3px #529eff40}
 #lightsticks i:after{bottom:0;height:9px;border-radius:1px 1px 3px 3px;background:linear-gradient(90deg,#16379e,#576ed8 56%,#194bd2);border-top:2px solid #fff}
 #lightsticks.lit i{opacity:1}
-#encore-card{position:absolute;bottom:calc(var(--portrait-height) + 15px);width:min(345px,92vw);pointer-events:auto;z-index:2;filter:drop-shadow(0 11px 20px #0d235435) drop-shadow(0 2px 3px #0c2a6117)}
+#encore-card{position:absolute;bottom:calc(var(--lifted) + 15px);width:min(345px,92vw);pointer-events:auto;z-index:2;filter:drop-shadow(0 11px 20px #0d235435) drop-shadow(0 2px 3px #0c2a6117)}
 #keepsake{display:grid;grid-template-columns:64% 36%;color:#fff;min-height:120px;border-radius:14px;text-align:left;overflow:hidden;
  --cuts:radial-gradient(circle at 64% 0,transparent 7px,black 8px) 0 0/100% 51% no-repeat,radial-gradient(circle at 64% 100%,transparent 7px,black 8px) 0 100%/100% 51% no-repeat;
  -webkit-mask:var(--cuts);mask:var(--cuts)}
@@ -506,15 +537,15 @@ footer #contact{justify-content:flex-end}
 #put-away:focus-visible{outline-offset:-4px}
 #encore:has(#encore-card:not([hidden])) .foot-stars{opacity:0}
 @media(max-width:735px){
- #encore{--size:70px}
- footer:has(#encore:not([hidden])) .foot{column-gap:86px}
+ #encore{--size:82px}
+ footer:has(#encore:not([hidden])) .foot{column-gap:98px}
  .foot-stars{bottom:calc(var(--portrait-height) * .57);width:138px}
- #lightsticks{bottom:calc(var(--portrait-height) + 12px)}
+ #lightsticks{bottom:calc(var(--lifted) + 12px)}
 }
 @media(max-width:430px){
- #encore{--size:clamp(61px,17.5vw,70px)}
- footer:has(#encore:not([hidden])) .foot{column-gap:calc(17.5vw + 10px)}
- #credit{font-size:clamp(.675rem,3.15vw,.82rem)}
+ #encore{--size:clamp(70px,20.5vw,82px)}
+ footer:has(#encore:not([hidden])) .foot{column-gap:calc(clamp(70px,20.5vw,82px) + 8px)}
+ #credit{font-size:clamp(.64rem,3.1vw,.82rem)}
 }
 @media(max-width:350px){
  .admit{padding-left:15px}
@@ -1098,19 +1129,61 @@ footer #contact{justify-content:flex-end}
 </main>
 <footer><div class="wrap foot"><div id="credit"></div><div id="contact"></div></div>
 <div id="encore" hidden>
- <button id="peek" type="button" aria-controls="encore-card" aria-expanded="false">
-  <svg class="portrait" viewBox="382 249 362 519" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-   <path fill="#56b437" d="M541 503Q540 475 525 455C512 461 499 464 481 455C457 458 441 453 428 442Q414 429 421 404C396 394 384 368 391 343C400 312 419 282 455 291L537 424Q554 462 560 501Z"/>
-   <path fill="#398e3b" d="M555 505Q554 471 537 448C511 449 501 438 503 422C477 417 469 402 473 372C448 358 439 332 452 302C466 269 495 249 531 273C555 254 599 268 602 314L599 414Q587 425 575 426Q577 463 584 501Z"/>
-   <path fill="#55b337" d="M576 504Q590 464 607 435C585 429 584 395 590 377C574 347 579 317 608 311C613 282 640 255 666 257C713 252 741 304 718 338Q729 367 712 388C724 430 692 466 636 449Q619 473 607 504Z"/>
-   <g fill="none" stroke-linecap="round" stroke-width="11.5">
-    <path stroke="#58b630" d="M503 309C502 333 530 316 541 333C553 351 515 362 525 382C530 393 549 389 546 409"/>
-    <path stroke="#368f3c" d="M674 298C656 311 679 321 660 337C648 350 672 364 664 380C659 392 636 393 632 410"/>
+ <button id="peek" type="button" data-mood="smile" aria-controls="encore-card" aria-expanded="false">
+  <svg class="portrait" viewBox="383 330 462 710" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <path id="pupil-star" fill="#ffda13" d="M0-31C5-31 5-15 11-10C15-6 26-5 26 0S15 5 11 9C5 15 5 31 0 31S-5 15-11 10C-15 6-26 5-26 0S-14-6-10-10C-5-15-5-31 0-31Z"/>
+    <g id="eye-shimmer" fill="#fff">
+     <circle cx="-5" cy="-13" r="14"/><circle cx="13" cy="10" r="9"/><circle cx="-11" cy="18" r="5.5"/>
+    </g>
+   </defs>
+   <g class="bubu">
+    <g class="sprouts">
+     <path fill="#5ab42c" d="M576 616L571 606Q539 610 531 587C491 585 456 561 481 528C441 517 430 471 455 445Q483 416 524 434Q529 425 547 414L597 570L606 617Z"/>
+     <path fill="#2c9235" d="M591 615L588 586Q542 581 550 533C527 524 513 485 552 464C531 434 545 397 571 384Q607 364 645 395C684 371 731 397 736 440L707 541L660 579L624 586L619 616Z"/>
+     <path fill="#5bb52b" d="M623 617L641 583C624 565 634 539 659 528C650 489 671 455 705 456C718 418 761 410 784 432Q808 455 792 494C809 515 785 548 769 552Q774 586 739 606C719 619 689 610 673 596L656 618Z"/>
+     <g fill="none" stroke-width="11" stroke-linecap="round">
+      <path stroke="#60b82a" d="M628 424C655 436 669 451 639 464C614 475 612 484 630 499Q645 512 630 530"/>
+      <path stroke="#33973b" d="M757 458C734 453 743 473 731 487C718 500 706 492 715 518C724 545 692 532 683 558"/>
+     </g>
+    </g>
+    <path class="tangerine" fill="#fa7100" d="M402 818C400 708 490 613 612 610C731 607 824 700 825 810C827 925 739 1005 613 1005C494 1005 405 928 402 818Z"/>
+    <g class="cheeks" fill="#fa738e">
+     <ellipse cx="475" cy="828" rx="33" ry="22"/>
+     <ellipse cx="755" cy="828" rx="33" ry="22"/>
+    </g>
+    <g class="bubu-eyes">
+     <g class="eye-left">
+      <ellipse fill="#fffefa" cx="562" cy="745" rx="45.5" ry="60" transform="rotate(3 562 745)"/>
+      <ellipse fill="#10539b" cx="567" cy="746" rx="31" ry="41.5" transform="rotate(3 567 746)"/>
+      <g transform="translate(567 746)"><g class="eye-star"><use href="#pupil-star"/></g></g>
+      <use href="#eye-shimmer" class="glimmers" x="567" y="746"/>
+     </g>
+     <g class="eye-right">
+      <ellipse fill="#fffefa" cx="670" cy="745" rx="45.5" ry="60" transform="rotate(-3 670 745)"/>
+      <ellipse fill="#10539b" cx="666" cy="746" rx="31" ry="41.5" transform="rotate(-3 666 746)"/>
+      <g transform="translate(666 746)"><g class="eye-star"><use href="#pupil-star"/></g></g>
+      <use href="#eye-shimmer" class="glimmers" x="666" y="746"/>
+     </g>
+     <path class="eye-wink" d="M643 773C653 740 700 740 712 773" fill="none" stroke="#211f21" stroke-width="14" stroke-linecap="round"/>
+    </g>
+    <path class="little-smile" d="M551 842C575 883 657 886 679 842" stroke="#201e21" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <g class="big-smile">
+     <path fill="#221f21" d="M530 829C509 817 520 802 530 813Q535 824 559 822L672 819C701 819 708 831 708 857C708 921 680 977 620 978C560 979 530 915 530 829Z"/>
+     <path fill="#f7728c" d="M557 914C550 872 584 855 613 881Q620 888 623 879C645 836 702 846 693 899C687 938 656 964 621 965C592 966 567 944 557 914Z"/>
+    </g>
+    <g class="love">
+     <path d="M525 685Q552 681 566 655M664 656Q678 679 703 685" fill="none" stroke="#201e21" stroke-width="12" stroke-linecap="round"/>
+     <g fill="#91dcfa" opacity=".92">
+      <ellipse cx="523" cy="794" rx="20" ry="13"/><ellipse cx="706" cy="794" rx="20" ry="13"/>
+     </g>
+     <g class="little-heart">
+      <path fill="#ff7592" stroke="#231e25" stroke-width="6" stroke-linejoin="round" d="M615 970L565 928C540 895 587 864 615 905C641 863 690 895 665 928Z"/>
+      <path d="M524 954Q563 938 576 906M707 954Q671 938 654 905" stroke="#211e22" fill="none" stroke-linecap="round" stroke-width="22"/>
+      <path fill="#211e22" d="M558 936Q546 900 560 891Q569 879 576 892Q588 880 593 895Q598 912 576 931ZM672 936Q686 901 671 891Q662 879 654 892Q643 880 638 895Q632 912 654 931Z"/>
+     </g>
+    </g>
    </g>
-   <path fill="#ed641e" d="M401 781C398 695 393 619 442 562C484 513 506 489 567 496C617 497 638 502 679 537C730 579 742 616 735 681Q730 745 712 781Z"/>
-   <path fill="#fffefa" d="M562 656C559 683 545 696 524 692C503 690 492 669 495 646C498 621 515 601 534 603C555 605 566 625 562 656ZM570 657C571 624 589 601 610 603C634 604 641 628 637 658C635 684 623 703 602 697C582 694 569 680 570 657Z"/>
-   <path fill="#294c9e" d="M559 652C556 676 545 689 532 686C519 684 515 670 518 650C521 627 532 612 544 615C556 618 561 635 559 652ZM615 651C617 672 609 689 595 689C581 689 573 674 574 654C576 633 584 619 595 620C608 621 614 634 615 651Z"/>
-   <path fill="#171617" d="M515 712C515 703 520 699 526 701C533 703 526 714 535 714C543 714 549 706 559 707C571 708 579 719 590 719C601 719 600 705 609 709C618 712 612 733 594 734C579 736 571 724 557 724C548 724 544 733 526 728C518 726 514 722 515 712Z"/>
   </svg>
  </button>
  <div class="foot-stars" aria-hidden="true">
@@ -1650,13 +1723,26 @@ document.fonts.ready.then(()=>{if(/^#(entry-|work-)/.test(location.hash))$(locat
 function createEncore(){
  const box=$('encore'),peek=$('peek'),card=$('encore-card'),sticks=$('lightsticks'),status=$('encore-status')
  let taps=0,lightTimer,clearTimer,cardTimer,openedAt=0
+ let pointing=false,focused=false,afterTap=false,winkTimer
+ function expression(){
+  const mood=!card.hidden?'love':sticks.classList.contains('lit')?'cheer':pointing||focused||afterTap?'wink':'smile'
+  if(peek.dataset.mood!==mood)peek.dataset.mood=mood
+ }
+ peek.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'){pointing=true;expression()}})
+ peek.addEventListener('pointerleave',()=>{pointing=false;expression()})
+ peek.addEventListener('pointercancel',()=>{pointing=false;expression()})
+ peek.addEventListener('focus',()=>{focused=peek.matches(':focus-visible');expression()})
+ peek.addEventListener('blur',()=>{focused=false;expression()})
  function reset(){
+  clearTimeout(winkTimer)
+  afterTap=false
   clearTimeout(lightTimer)
   clearTimeout(clearTimer)
   clearTimeout(cardTimer)
   sticks.classList.remove('lit')
   status.textContent=''
   taps=0
+  expression()
  }
  function close(returnFocus=false){
   reset()
@@ -1676,6 +1762,7 @@ function createEncore(){
  card.addEventListener('pointerleave',dismissLater)
  card.addEventListener('focusout',dismissLater)
  function labels(){
+  expression()
   peek.setAttribute('aria-label',card.hidden?
    tr('卜卜，点击点亮荧光棒，连点五次领取隐藏票根','Mojo Carrot. Tap to light the glow sticks. Tap five times for a secret ticket.'):
    tr('卜卜，收起票根','Mojo Carrot. Put the ticket away.'))
@@ -1703,8 +1790,19 @@ function createEncore(){
   }
   status.textContent=tr('荧光棒已点亮。还差 '+(5-taps)+' 次。','Glow sticks lit. '+(5-taps)+' more taps.')
   if(!sticks.classList.contains('lit')){
+   const touch=e.pointerType==='touch'||(e.detail>0&&matchMedia('(hover:none)').matches)
+   clearTimeout(winkTimer)
+   afterTap=false
    sticks.classList.add('lit')
-   lightTimer=setTimeout(()=>sticks.classList.remove('lit'),1880)
+   expression()
+   lightTimer=setTimeout(()=>{
+    sticks.classList.remove('lit')
+    if(touch&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+     afterTap=true
+     winkTimer=setTimeout(()=>{afterTap=false;expression()},770)
+    }
+    expression()
+   },1880)
   }
   clearTimeout(clearTimer)
   clearTimer=setTimeout(reset,e.detail===0?10000:3000)
@@ -1719,7 +1817,7 @@ function createEncore(){
  })
  return visible=>{
   box.hidden=!visible
-  if(!visible)close()
+  if(!visible){pointing=focused=false;close()}
   else labels()
  }
 }
