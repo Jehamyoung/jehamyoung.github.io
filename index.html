@@ -463,6 +463,89 @@ main:has(#home:not([hidden])){display:grid;align-content:center}
 @keyframes depart{to{opacity:0}}
 @keyframes arrive{from{opacity:0}to{opacity:1}}
 
+footer{position:relative}
+footer:has(#encore:not([hidden])) .foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:120px}
+footer #contact{justify-content:flex-end}
+#encore{--size:clamp(80px,6.5vw,92px);position:absolute;bottom:0;left:0;right:0;display:grid;justify-items:center;pointer-events:none;z-index:3;user-select:none;-webkit-user-select:none}
+:root[data-trip] #encore{visibility:hidden}
+#peek{display:block;width:var(--size);pointer-events:auto;outline-offset:2px;border-radius:48% 48% 4px 4px;-webkit-touch-callout:none;touch-action:manipulation}
+#peek .portrait{width:100%;height:auto;overflow:hidden}
+.foot-stars{width:174px;position:absolute;bottom:calc(var(--size) * .52);opacity:0;color:var(--accent)}
+.foot-stars circle,.foot-stars use:nth-child(2){fill:var(--warm);color:var(--warm)}
+.foot-stars svg{width:100%;overflow:visible}
+.foot-stars use{transform-box:fill-box;transform-origin:center}
+#peek:focus-visible~.foot-stars{opacity:1}
+@media(hover:hover){#peek:hover~.foot-stars{opacity:1}}
+#lightsticks{position:absolute;bottom:calc(var(--size) + 9px);height:32px;width:0}
+#lightsticks i{position:absolute;bottom:0;left:-3px;width:6px;height:32px;transform-origin:50% 110%;transform:translate(var(--x),var(--y)) rotate(var(--lean));opacity:0}
+#lightsticks i:before,#lightsticks i:after{content:"";position:absolute;display:block;left:0;right:0}
+#lightsticks i:before{top:0;height:23px;border-radius:6px 6px 3px 3px;background:linear-gradient(90deg,#3581ff,#b5f9ff 42%,#77dbff 68%,#3c7dff);box-shadow:0 0 0 1px #2965ee,0 0 8px 1px #2986ff88,0 0 13px 3px #529eff40}
+#lightsticks i:after{bottom:0;height:9px;border-radius:1px 1px 3px 3px;background:linear-gradient(90deg,#16379e,#576ed8 56%,#194bd2);border-top:2px solid #fff}
+#lightsticks.lit i{opacity:1}
+#encore-card{position:absolute;bottom:calc(var(--size) + 15px);width:min(345px,92vw);pointer-events:auto;z-index:2;filter:drop-shadow(0 11px 20px #0d235435) drop-shadow(0 2px 3px #0c2a6117)}
+#keepsake{display:grid;grid-template-columns:64% 36%;color:#fff;min-height:120px;border-radius:14px;text-align:left;overflow:hidden;
+ --cuts:radial-gradient(circle at 64% 0,transparent 7px,black 8px) 0 0/100% 51% no-repeat,radial-gradient(circle at 64% 100%,transparent 7px,black 8px) 0 100%/100% 51% no-repeat;
+ -webkit-mask:var(--cuts);mask:var(--cuts)}
+#encore-card:has(#keepsake:focus-visible){outline:3px solid var(--warm);outline-offset:4px;border-radius:15px}
+.admit,.seat{display:flex;flex-direction:column;justify-content:center;gap:9px}
+.admit{background:linear-gradient(113deg,#244de0,#183ab8);padding:18px 12px 16px 21px}
+.band{display:flex;align-items:center;gap:6px;font-size:.76rem;line-height:1.1;letter-spacing:.15em;font-weight:700}
+.band svg{width:13px;color:#ffb178}
+#encore-line{font-size:clamp(1rem,4.8vw,1.21rem);line-height:1.4;letter-spacing:-.03em}
+#encore-line:lang(en){font:540 1.2rem/1.1 var(--serif);text-wrap:balance}
+.journey{display:flex;align-items:center;gap:6px;line-height:1.1;color:#ddeaff;font:600 .75rem var(--mono);letter-spacing:.07em}
+.journey span{color:#ffbc88;font-size:1.05rem}
+.seat{position:relative;background:#fff4e3;color:#182042;gap:4px;padding:22px 7px 11px;text-align:center}
+.seat:before{content:"";position:absolute;left:0;top:10px;bottom:10px;border-left:1.5px dashed #a69177}
+.showtime{font-size:1.08rem;font-weight:700;color:#153997;letter-spacing:-.03em}
+#seat-number{font-size:.78rem;font-weight:620;line-height:1.3;white-space:nowrap}
+#seat-number:lang(en){font-size:.65rem}
+.roll{margin:7px auto 0;height:16px;width:75%;background:repeating-linear-gradient(90deg,#283353 0 2px,transparent 2px 4px,#283353 4px 5px,transparent 5px 8px,#283353 8px 11px,transparent 11px 12px,#283353 12px 13px,transparent 13px 16px)}
+#put-away{position:absolute;right:0;top:0;display:grid;place-items:center;color:#5d6179;width:31px;height:29px}
+#put-away:hover{color:#1645d8}
+#put-away svg{width:16px}
+#put-away:focus-visible{outline-offset:-4px}
+#encore:has(#encore-card:not([hidden])) .foot-stars{opacity:0}
+@media(max-width:735px){
+ #encore{--size:70px}
+ footer:has(#encore:not([hidden])) .foot{column-gap:86px}
+ .foot-stars{bottom:calc(var(--size) * .74);width:138px}
+ #lightsticks{bottom:calc(var(--size) + 12px)}
+}
+@media(max-width:430px){
+ #encore{--size:clamp(61px,17.5vw,70px)}
+ footer:has(#encore:not([hidden])) .foot{column-gap:calc(17.5vw + 10px)}
+ #credit{font-size:clamp(.675rem,3.15vw,.82rem)}
+}
+@media(max-width:350px){
+ .admit{padding-left:15px}
+ #seat-number:lang(en){font-size:.58rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .foot-stars{transition:opacity .22s ease-out}
+ #peek:is(:hover,:focus-visible)~.foot-stars use{animation:stage-star .72s ease-out backwards}
+ #peek:is(:hover,:focus-visible)~.foot-stars use:nth-child(even){animation-delay:95ms}
+ #lightsticks.lit i{animation:sway-sticks 1.55s calc(var(--i) * 70ms) ease-in-out both}
+ #encore-card:not([hidden]){animation:ticket-drop .57s cubic-bezier(.2,.72,.24,1) both}
+}
+@keyframes stage-star{
+ 0%{transform:scale(.32) rotate(-40deg)}
+ 56%{transform:scale(1.2) rotate(8deg)}
+ 100%{transform:scale(1)}
+}
+@keyframes sway-sticks{
+ 0%{opacity:0;transform:translate(var(--x),calc(var(--y) + 8px)) rotate(calc(var(--lean) - 20deg)) scale(.45)}
+ 18%,62%{opacity:1;transform:translate(var(--x),var(--y)) rotate(calc(var(--lean) + 14deg))}
+ 39%,79%{opacity:1;transform:translate(var(--x),var(--y)) rotate(calc(var(--lean) - 16deg))}
+ 100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(calc(var(--lean) + 4deg)) scale(.9)}
+}
+@keyframes ticket-drop{
+ 0%{opacity:0;transform:translateY(-50px) rotate(-6deg) scale(.8)}
+ 36%{opacity:1}
+ 72%{transform:translateY(3px) rotate(1.5deg) scale(1.01)}
+ 100%{opacity:1;transform:none}
+}
+
 </style>
 <script id="research-data" type="application/json">{
   "version": 1,
@@ -1014,7 +1097,80 @@ main:has(#home:not([hidden])){display:grid;align-content:center}
  </div>
  <article class="wrap cv" id="cv" hidden></article>
 </main>
-<footer><div class="wrap foot"><div id="credit"></div><div id="contact"></div></div></footer>
+<footer><div class="wrap foot"><div id="credit"></div><div id="contact"></div></div>
+<div id="encore" hidden>
+ <button id="peek" type="button" aria-controls="encore-card" aria-expanded="false">
+  <svg class="portrait" viewBox="0 0 120 124" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <radialGradient id="carrot-hue" cx=".32" cy=".18" r=".85">
+     <stop stop-color="#ffb044"/><stop offset=".3" stop-color="#ff8d22"/><stop offset=".72" stop-color="#ff701a"/><stop offset="1" stop-color="#ed4914"/>
+    </radialGradient>
+    <linearGradient id="leaf-hue" x2=".58" y2="1">
+     <stop stop-color="#c5eb82"/><stop offset=".45" stop-color="#8cd455"/><stop offset=".85" stop-color="#59b345"/><stop offset="1" stop-color="#399a49"/>
+    </linearGradient>
+    <linearGradient id="leaf-vein" x2="0" y2="1">
+     <stop stop-color="#5ba737" stop-opacity=".2"/><stop offset="1" stop-color="#3a8534" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="blue-eyes" x2=".35" y2="1">
+     <stop stop-color="#143b9d"/><stop offset=".86" stop-color="#1167bb"/><stop offset="1" stop-color="#2184d4"/>
+    </linearGradient>
+   </defs>
+   <g transform="rotate(-4 60 100)">
+    <g fill="url(#leaf-hue)" stroke="#519f39" stroke-width=".85" stroke-linejoin="round">
+     <path d="M56 56Q52 43 42 42C29 42 26 38 26 30Q26 26 22 22C17 14 27 7 34 10Q43 10 44 18Q45 21 49 23C57 28 53 36 56 42Q60 49 64 55Z"/>
+     <path d="M59 55Q66 41 69 30C68 23 71 18 77 16C81 14 82 8 88 8C98 6 104 17 99 23Q95 27 95 32C95 40 88 43 79 42Q69 43 68 55Z"/>
+     <path d="M57 56Q58 46 52 40C45 36 45 29 48 23Q50 19 48 14C47 6 53 2 59 2C66 1 72 6 71 14Q70 18 72 23C77 32 71 38 67 41Q63 47 65 56Z"/>
+    </g>
+    <path d="M33 20Q41 31 47 36T58 49M60 11Q62 31 60 48M90 16Q83 29 77 34T66 48" fill="none" stroke="url(#leaf-vein)" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M3 130C-1 92 16 50 57 49C98 48 119 84 118 130Z" fill="url(#carrot-hue)" stroke="#ec6618" stroke-width="1.2"/>
+    <path d="M14 84Q26 57 51 54" fill="none" stroke="#ffbe73" stroke-linecap="round" stroke-width="2.3" opacity=".68"/>
+    <g fill="#fffdfa" stroke="#ef6d24" stroke-width="1.5">
+     <path d="M39 91C39 82 43 76 49 76C55 76 59 81 59 90C59 99 55 104 49 104C42 104 39 99 39 91Z"/>
+     <path d="M59 90C59 82 63 76 69 76C76 76 80 82 80 91C80 100 76 105 69 105C63 105 59 100 59 90Z"/>
+    </g>
+    <g fill="url(#blue-eyes)">
+     <ellipse cx="51" cy="92" rx="6.2" ry="9.6" transform="rotate(9 51 92)"/>
+     <ellipse cx="67" cy="92.4" rx="6.2" ry="9.6" transform="rotate(-6 67 92)"/>
+    </g>
+    <path d="M45 108C45 116 52 113 57 111C63 108 68 119 74 110" fill="none" stroke="#201520" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.9"/>
+   </g>
+  </svg>
+ </button>
+ <div class="foot-stars" aria-hidden="true">
+  <svg viewBox="0 0 176 66">
+   <use href="#jh-star" x="6" y="29" width="15" height="15"/>
+   <use href="#jh-star" x="28" y="9" width="8" height="8"/>
+   <use href="#jh-star" x="138" y="3" width="13" height="13"/>
+   <use href="#jh-star" x="158" y="23" width="8" height="8"/>
+   <circle cx="27" cy="52" r="2.6"/><circle cx="144" cy="42" r="2"/>
+  </svg>
+ </div>
+ <div id="lightsticks" aria-hidden="true">
+  <i style="--i:0;--x:-62px;--y:28px;--lean:-33deg"></i>
+  <i style="--i:1;--x:-34px;--y:8px;--lean:-17deg"></i>
+  <i style="--i:2;--x:0px;--y:0px;--lean:0deg"></i>
+  <i style="--i:3;--x:34px;--y:8px;--lean:17deg"></i>
+  <i style="--i:4;--x:62px;--y:28px;--lean:33deg"></i>
+ </div>
+ <div id="encore-card" hidden>
+  <a id="keepsake">
+   <span class="admit">
+    <span class="band" lang="en">MAYDAY <svg viewBox="0 0 26 26" aria-hidden="true"><use href="#jh-star"/></svg></span>
+    <strong id="encore-line"></strong>
+    <span class="journey" lang="en">BITS <span>⇄</span> ATOMS</span>
+   </span>
+   <span class="seat">
+    <span class="showtime"></span>
+    <span id="seat-number"></span>
+    <span class="roll" aria-hidden="true"></span>
+   </span>
+  </a>
+  <button type="button" id="put-away"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.65"/></svg></button>
+ </div>
+ <span id="encore-status" class="reader-only" role="status"></span>
+</div>
+
+</footer>
 <noscript>请启用 JavaScript 阅读完整主页。 Please enable JavaScript to view this portfolio.</noscript>
 <script>
 function icon(name){
@@ -1429,6 +1585,7 @@ function renderCV(){
  }
  $('print').onclick=()=>window.print()
 }
+const setEncore=createEncore()
 let page='home'
 function render(){
  document.documentElement.lang=tr('zh-CN','en')
@@ -1449,6 +1606,7 @@ function show(next){
  $('cv').hidden=next!=='cv'
  $('trail').hidden=next==='home'||next==='cv'
  $('home').hidden=next!=='home'
+ setEncore(next==='home')
  $('journal').hidden=next!=='journal'
  $('projects').hidden=!isWorld
  $('publications').hidden=next!=='publications'
@@ -1505,6 +1663,88 @@ render()
 navigate(true)
 document.fonts.ready.then(()=>{if(/^#(entry-|work-)/.test(location.hash))$(location.hash.slice(1))?.scrollIntoView({block:'start',behavior:'instant'})})
 
+
+function createEncore(){
+ const box=$('encore'),peek=$('peek'),card=$('encore-card'),link=$('keepsake'),sticks=$('lightsticks'),status=$('encore-status')
+ const details={"id":"late-night-ai","time":"04:30 AM"}
+ const memory=details&&records.find(x=>x.id===details.id)
+ let taps=0,lightTimer,clearTimer,cardTimer,openedAt=0
+ link.href=memory?'#entry-'+memory.id:'#milestones'
+ function reset(){
+  clearTimeout(lightTimer)
+  clearTimeout(clearTimer)
+  clearTimeout(cardTimer)
+  sticks.classList.remove('lit')
+  status.textContent=''
+  taps=0
+ }
+ function close(returnFocus=false){
+  reset()
+  peek.setAttribute('aria-expanded','false')
+  card.hidden=true
+  labels()
+  if(returnFocus)peek.focus({preventScroll:true})
+ }
+ function dismissLater(){
+  clearTimeout(cardTimer)
+  if(card.hidden)return
+  cardTimer=setTimeout(()=>{
+   if(card.matches(':focus-within')||matchMedia('(hover:hover)').matches&&card.matches(':hover'))return
+   close()
+  },14000)
+ }
+ card.addEventListener('pointerleave',dismissLater)
+ card.addEventListener('focusout',dismissLater)
+ function labels(){
+  peek.setAttribute('aria-label',card.hidden?
+   tr('卜卜，点击点亮荧光棒，连点五次领取隐藏票根','Mojo Carrot. Tap to light the glow sticks. Tap five times for a secret ticket.'):
+   tr('卜卜，收起票根','Mojo Carrot. Put the ticket away.'))
+  $('put-away').setAttribute('aria-label',tr('收起票根','Put the ticket away'))
+  $('encore-line').textContent=tr('好奇心永远有票。','Curiosity gets you in.')
+  $('seat-number').textContent=tr('05 排 25 号','ROW 05 · SEAT 25')
+  card.querySelector('.showtime').textContent=memory?details.time:'MAYDAY'
+  link.setAttribute('aria-label',tr('五月天隐藏票根，','Mayday ticket. ')+(memory?tr('查看里程碑，','Read the milestone, ')+val(memory.title):pageName('journal')))
+ }
+ peek.addEventListener('keydown',e=>{if(e.repeat&&['Enter',' '].includes(e.key))e.preventDefault()})
+ peek.addEventListener('click',e=>{
+  if(!card.hidden){
+   if(performance.now()-openedAt>580)close()
+   return
+  }
+  taps++
+  if(taps===5){
+   reset()
+   card.hidden=false
+   openedAt=performance.now()
+   dismissLater()
+   peek.setAttribute('aria-expanded','true')
+   labels()
+   status.textContent=tr('你找到了隐藏票根！','You found the secret ticket!')
+   if(e.detail===0)link.focus({preventScroll:true})
+   return
+  }
+  status.textContent=tr('荧光棒已点亮。还差 '+(5-taps)+' 次。','Glow sticks lit. '+(5-taps)+' more taps.')
+  if(!sticks.classList.contains('lit')){
+   sticks.classList.add('lit')
+   lightTimer=setTimeout(()=>sticks.classList.remove('lit'),1880)
+  }
+  clearTimeout(clearTimer)
+  clearTimer=setTimeout(reset,e.detail===0?10000:3000)
+ })
+ $('put-away').addEventListener('click',()=>close(true))
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!card.hidden)close(true)
+ })
+ document.addEventListener('pointerdown',e=>{
+  if(box.hidden||box.contains(e.target)||e.target.closest('#language,#theme'))return
+  if(taps||!card.hidden)close()
+ })
+ return visible=>{
+  box.hidden=!visible
+  if(!visible)close()
+  else labels()
+ }
+}
 
 </script>
 <!--
