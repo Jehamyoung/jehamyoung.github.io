@@ -136,6 +136,10 @@ footer{margin-top:10px;border-top:1px solid var(--line)}
 .cv-interests li:nth-child(even):before{background:var(--warm)}
 .cv-interests strong{font-weight:650}
 .cv-interests small{display:block;font-size:.89em;color:var(--muted);margin-top:3px}
+.cv .cv-vision p{font-size:1.04em;line-height:1.55;color:var(--ink);font-weight:520;text-wrap:pretty}
+.cv .cv-vision p:lang(en){font-family:Georgia,serif;font-style:italic}
+.cv-role{display:inline-block;font-size:.9em;font-weight:620;color:var(--accent);line-height:1.24}
+span+.cv-role{border-left:1px solid var(--edge);padding-left:.86em;margin-left:.65em}
 .cv section{border-top:1px solid var(--line);margin:32px 0 0;padding-top:26px}
 .cv section h2{font-size:1.55rem;margin-bottom:6px}
 :lang(en) .cv section h2{font-size:2rem}
@@ -267,9 +271,10 @@ footer{margin-top:10px;border-top:1px solid var(--line)}
  .cv-interests{grid-template-columns:32mm 1fr;gap:5mm;margin-top:8pt;font-size:10pt}
  .cv .cv-interests h2{font-size:9.5pt}.cv-interests ul{gap:5pt 16pt}
  .cv-interests li:nth-child(even):before{background:#d8682a}
- .cv .text-link{font-size:10pt}.cv section{padding-top:10pt;margin-top:13pt}
+ .cv .cv-vision{margin-top:6pt}.cv .cv-vision p{font-size:10pt}
+ .cv .text-link{font-size:10pt}.cv section{padding-top:8pt;margin-top:11pt}
  .cv section h2,:lang(en) .cv section h2{font-size:15pt;break-after:avoid}
- .cv-item{display:grid;grid-template-columns:32mm 1fr;gap:5mm;margin:8pt 0}
+ .cv-item{display:grid;grid-template-columns:32mm 1fr;gap:5mm;margin:7pt 0}
  .cv-outcome{margin-top:6pt;padding-left:9pt}.cv-outcome cite{font-size:10.5pt;line-height:1.35}
  .cv-item h3{font-size:11pt;margin-bottom:3pt}.cv-item time,.cv-item .meta{font-size:9.5pt}.cv p{line-height:1.6}
  .cv-links a{display:inline;overflow-wrap:anywhere}.cv-links a[href^="http"]:after{content:"   " attr(href);color:#404858;font:9pt var(--sans)}
@@ -645,6 +650,143 @@ footer #contact{justify-content:flex-end}
  100%{opacity:1;transform:none}
 }
 
+/* Bits, a 96-well prediction game. The same blue ink and warm accent as Atoms. */
+.well-study{
+ --wp-glass:#f6fbff;--wp-rim:#ccddff;--wp-pen:#355bcd;--wp-edge:#96b4e7;
+ --wp-shine:#fff;--wp-hole:#abc5ee;--wp-water:#ecf6ff;--wp-wire:#4877e4;--wp-ai:#c74c0d;
+ display:grid;grid-template-columns:45% minmax(0,1fr);grid-template-areas:"plate ask" "plate play";
+ grid-template-rows:1fr auto;column-gap:clamp(28px,4.6vw,70px);row-gap:24px;
+ padding:clamp(38px,6svh,66px) 0 clamp(34px,5.6svh,62px);
+}
+.night .well-study{
+ --wp-glass:#213963;--wp-rim:#192c51;--wp-pen:#79a4ff;--wp-edge:#5276af;
+ --wp-shine:#4871ad;--wp-hole:#0c1b34;--wp-water:#213b63;--wp-wire:#83b3ff;--wp-ai:#ff9f69;
+}
+.well-study:not([hidden])~#works{border-top:1px solid var(--edge)}
+.well-study figure{grid-area:plate;align-self:center;justify-self:center;min-width:0;width:min(100%,55svh,490px);min-width:min(397px,100%)}
+#well-plate{display:block;width:100%;height:auto;aspect-ratio:536/444;overflow:visible;touch-action:manipulation;user-select:none;outline:none}
+.well-study hgroup{grid-area:ask;align-self:end;margin:0;min-width:0}
+#bits-question{font:780 clamp(1.72rem,3.37vw,3.14rem)/1.4 var(--sans);letter-spacing:-.042em;text-wrap:balance}
+#bits-question:lang(en){font:520 clamp(2rem,3.67vw,3.45rem)/1.1 var(--serif);letter-spacing:-.043em}
+#bits-question .ink{display:inline-block;color:var(--accent);position:relative;white-space:nowrap}
+#bits-question .ink svg{bottom:-.025em}
+#bits-question:lang(en) .ink svg{bottom:.08em;height:.14em}
+#bits-translation{font-size:clamp(1.04rem,1.65vw,1.46rem);margin:18px 0 0;color:var(--muted);line-height:1.5;text-wrap:balance}
+#bits-translation:lang(en){font:italic 400 clamp(1.12rem,1.85vw,1.65rem)/1.32 Georgia,serif;letter-spacing:-.025em}
+.well-controls{grid-area:play;min-width:0;align-self:start;min-height:145px}
+#well-info{font-size:1.01rem;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.plate-actions,.plate-actions button,.well-study figcaption,.plate-legend,#plate-scale,#plate-motion,.wp-scores,.wp-line{display:flex;align-items:center}
+.plate-actions{gap:12px 21px;flex-wrap:wrap;margin-top:13px}
+.plate-actions button{gap:8px;min-height:42px;font-size:.93rem;font-weight:600}
+#plate-next{background:var(--light);color:var(--accent);padding:0 17px;border-radius:28px;justify-content:center}
+#plate-next svg{width:17px;height:17px}
+#plate-next[aria-disabled=true]{cursor:progress;opacity:.65}
+#plate-next[aria-disabled=false]:hover,#plate-motion:hover{background:var(--accent);color:var(--base)}
+#plate-explain{color:var(--muted);font-weight:500;font-size:.9rem;gap:5px}
+#plate-explain:after{content:"";width:6px;height:6px;border-right:1.45px solid;border-bottom:1.45px solid;transform:rotate(45deg);margin:-3px 2px 0 0}
+#plate-explain[aria-expanded=true]:after{transform:rotate(225deg);margin-top:4px}
+#plate-explain:hover,#plate-explain[aria-expanded=true]{color:var(--accent)}
+#plate-method{font-size:.91rem;line-height:1.68;color:var(--muted);margin-top:14px;max-width:34em;text-wrap:pretty}
+.wp-scores{gap:12px 24px;line-height:1.25;flex-wrap:wrap;color:var(--ink);font-size:.95em}
+.wp-line{gap:.52em}
+.wp-line b{font:600 1.04em var(--mono)}
+.wp-line strong{font:650 1.45em var(--sans);line-height:1.2}
+.wp-line:first-child b,.wp-line:first-child strong{color:var(--accent)}
+.wp-line:last-child b,.wp-line:last-child strong{color:var(--wp-ai)}
+.wp-line+.wp-line{position:relative}
+.wp-line+.wp-line:before{position:absolute;content:"";height:1em;width:1px;left:-12px;background:var(--edge)}
+.wp-result{font-size:.9rem;margin-top:4px;font-weight:520}
+.well-study figcaption{margin:7px auto 0;line-height:1.3;justify-content:center;color:var(--muted);gap:16px;flex-wrap:wrap;font-size:.87rem}
+.plate-legend{gap:12px}
+.plate-legend b{font-weight:630;color:var(--ink)}
+#plate-scale{gap:6px;border-left:1px solid var(--edge);padding-left:12px}
+#plate-scale:before{content:"";width:2.65em;height:7px;border-radius:5px;background:linear-gradient(90deg,#9ad8ff,#488bf9,#122dc5)}
+#well-readout{font:500 .96em var(--mono);text-align:center;min-width:6.7em}
+#plate-motion{border-radius:50%;color:var(--accent);background:var(--light);width:33px;height:33px;justify-content:center}
+#plate-motion svg{width:14px;height:14px}
+#plate-motion:not(.stopped) .play,#plate-motion.stopped .pause{display:none}
+.wp-labels{fill:var(--wp-pen);font:600 13px var(--mono);text-anchor:middle}
+.wp-cell{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.wp-cell>*:not(rect){pointer-events:none}
+.wp-vessel:not(.wp-known) .wp-liquid,.wp-vessel:not(.wp-selected) .wp-you,.wp-vessel:not(.wp-suggest) .wp-ai-ring,.wp-vessel:not(.wp-first) .wp-winner,.wp-aim{opacity:0}
+.wp-liquid,.wp-winner{transition:opacity .22s ease}
+.wp-you,.wp-ai-ring,.wp-aim{fill:none;stroke-width:3}
+.wp-you{stroke:var(--accent);stroke-width:3.6}
+.wp-ai-ring{stroke:#f5742e;stroke-width:3.75}
+.wp-suggest.wp-selected .wp-ai-ring{r:12;stroke-width:2.7}
+.wp-aim{stroke:var(--wp-pen);stroke-dasharray:5 3;stroke-width:2.25}
+.wp-cell:focus-visible .wp-aim{opacity:1;stroke:var(--ink)}
+@media(hover:hover){.wp-cell:hover .wp-aim{opacity:1}}
+.well-study[data-phase=revealing] .wp-cell{cursor:progress}
+.wp-net,#wp-rays{pointer-events:none}
+.wp-wire,.wp-current,.wp-trace{fill:none;stroke-linecap:round}
+.wp-wire{stroke:var(--wp-wire);stroke-width:1.25;opacity:.3}
+.wp-wire.wp-feeder{stroke:var(--wp-wire);stroke-width:1.2;stroke-dasharray:3 4;opacity:.58}
+.wp-current{stroke:var(--accent);stroke-width:3.45;stroke-dasharray:3 106;opacity:0}
+.wp-node{color:var(--accent)}
+.wp-node.output{color:#f27639}
+.wp-node .wp-neuron{fill:currentColor}
+.wp-node.output .wp-neuron{fill:url(#wp-brain)}
+.wp-halo{fill:var(--paper);stroke:currentColor;stroke-width:1;stroke-opacity:.5}
+.wp-ping{fill:currentColor;opacity:.08}
+.wp-trace{stroke:#fa7833;stroke-width:4.6;stroke-dasharray:12 108;opacity:0}
+.wp-trace:first-child{stroke:var(--accent)}
+.well-study:not(.wp-still) .wp-float{animation:plate-drift 6s ease-in-out infinite}
+.well-study:not(.wp-still) .wp-current{animation:plate-signal 3.7s linear var(--wait) infinite}
+.well-study:not(.wp-still) .wp-ping{animation:plate-ping 3.7s ease-out var(--wait) infinite}
+.well-study:not(.wp-still) .wp-suggest .wp-ai-ring{animation:plate-reveal .55s ease-out both}
+.well-study:not(.wp-still) .wp-trace{animation:plate-reveal-path .48s cubic-bezier(.36,.05,.4,.98) var(--delay) forwards}
+.well-study #well-plate:is(:hover,:focus-within) .wp-float,.well-study[data-phase=revealing] .wp-float{animation-play-state:paused}
+@keyframes plate-drift{0%,100%{transform:translateY(-2.2px)}50%{transform:translateY(2.2px)}}
+@keyframes plate-signal{0%{opacity:0;stroke-dashoffset:4}3%{opacity:1}22%{opacity:1;stroke-dashoffset:-97}25%,100%{opacity:0;stroke-dashoffset:-100}}
+@keyframes plate-ping{0%{opacity:.05;transform:scale(.8)}6%{opacity:.28;transform:scale(1.1)}27%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes plate-reveal{0%{opacity:.2;transform:scale(.25)}50%{opacity:1;transform:scale(1.24)}100%{opacity:1;transform:scale(1)}}
+@keyframes plate-reveal-path{0%{opacity:0;stroke-dashoffset:12}10%{opacity:.96}89%{opacity:1}100%{opacity:0;stroke-dashoffset:-100}}
+@media(max-width:1000px){
+ .well-study{column-gap:28px;row-gap:18px}
+ .well-controls{min-height:117px}
+ .well-study figcaption{gap:10px;font-size:.81rem}
+ #plate-scale:before{width:1.9em}
+ .plate-legend{gap:8px}#plate-scale{padding-left:8px}
+ #well-readout{min-width:6.5em}
+}
+@media(max-width:820px){
+ .well-study{grid-template-columns:100%;grid-template-areas:"ask" "info" "plate" "play" "method";grid-template-rows:auto;gap:18px;padding:30px 0 15px;text-align:center}
+ .well-study figure{width:min(100%,401px);min-width:0}
+ #bits-question{font-size:clamp(1.58rem,7.25vw,2.4rem)}
+ #bits-question:lang(en){font-size:clamp(1.8rem,7.5vw,2.6rem)}
+ #bits-translation,#bits-translation:lang(en){font-size:clamp(1rem,4.5vw,1.25rem);margin:11px auto 0;max-width:27em}
+ .plate-actions,.wp-scores{justify-content:center}
+ .well-controls{display:contents}
+ .plate-actions{grid-area:play;margin:0}
+ #plate-method{grid-area:method;margin:0 auto 14px;text-align:left}
+ #well-info{grid-area:info;text-wrap:balance;font-size:.95rem;display:flex;gap:8px 15px;justify-content:center;align-items:center;min-height:31px;flex-wrap:wrap}
+ .wp-result{font-size:.85rem;margin-top:0}
+ #bits-translation:lang(zh){word-break:keep-all;overflow-wrap:anywhere}
+}
+@media(max-width:465px){
+ #projects:has(.well-study:not([hidden])) .chapter{gap:1px 8px;padding-bottom:14px}
+ #projects:has(.well-study:not([hidden])) .chapter h1{gap:9px}
+ #projects:has(.well-study:not([hidden])) #projects-title span{font-size:clamp(.94rem,4.48vw,1.23rem)}
+ #projects:has(.well-study:not([hidden])) #other-world a{font-size:.86rem}
+ .well-study{gap:13px;padding:25px 0 13px}
+ .well-study figure{width:106%;max-width:425px}
+ #well-plate{aspect-ratio:536/469}
+ .well-study figcaption{margin-top:1px}
+ #plate-motion{width:36px;height:36px}
+ #well-info{font-size:.9rem;gap:4px 11px}
+}
+@media(max-width:365px){
+ .well-study figure{width:109%}
+ .well-study figcaption{font-size:.76rem;gap:6px}
+ #plate-scale{padding-left:6px}#plate-scale:before{width:1.35em}
+ .plate-actions{gap:10px 14px}
+ .plate-actions button,#plate-explain{font-size:.84rem}
+ #plate-next{padding:0 13px}
+}
+@media(prefers-reduced-motion:reduce){.well-study *{transition:none!important}}
+
+
 </style>
 <script id="research-data" type="application/json">{
   "version": 1,
@@ -670,8 +812,8 @@ footer #contact{justify-content:flex-end}
       "en": "AI for Chemistry\nHigh-Throughput Experimentation"
     },
     "focus": {
-      "zh": "",
-      "en": ""
+      "zh": "我们正处于 AI 颠覆化学研究的临界点。",
+      "en": "We are at the tipping point of an AI revolution in chemical research."
     },
     "github": "https://github.com/Jehamyoung",
     "email": "2026203060017@whu.edu.cn",
@@ -1153,6 +1295,10 @@ footer #contact{justify-content:flex-end}
         "zh": "省级大学生创新训练项目",
         "en": "Provincial Undergraduate Innovation Training Project"
       },
+      "role": {
+        "zh": "主导项目",
+        "en": "Project lead"
+      },
       "outcome": "Integrating crystal graph convolutional neural network-based classifier with multi-fidelity simulation screening for stable high-performance MOFs of hydrogen storage",
       "url": ""
     },
@@ -1306,6 +1452,29 @@ footer #contact{justify-content:flex-end}
   </section>
   <section class="catalog" id="projects" hidden aria-labelledby="projects-title">
    <div class="chapter"><h1 id="projects-title"></h1><div id="other-world"></div></div>
+   <section class="well-study" id="bits-scene" hidden aria-labelledby="bits-question">
+    <hgroup>
+     <h2 id="bits-question"></h2>
+     <p id="bits-translation"></p>
+    </hgroup>
+    <figure>
+     <svg id="well-plate" viewBox="0 0 536 444" preserveAspectRatio="none" role="group" aria-describedby="well-keyboard"></svg>
+     <figcaption>
+      <span class="plate-legend"><b id="plate-name"></b><span id="plate-scale"></span></span>
+      <span id="well-readout"></span>
+      <button id="plate-motion" type="button" aria-controls="well-plate"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/><path class="play" d="M5 2.5 17 10 5 17.5Z"/></svg></button>
+     </figcaption>
+     <span class="reader-only" id="well-keyboard"></span>
+    </figure>
+    <div class="well-controls">
+     <div id="well-info" role="status" aria-live="polite" aria-atomic="true"></div>
+     <div class="plate-actions">
+      <button id="plate-next" type="button"></button>
+      <button id="plate-explain" type="button" aria-expanded="false" aria-controls="plate-method"></button>
+     </div>
+     <p id="plate-method" hidden></p>
+    </div>
+   </section>
    <section class="handedness" id="chiral-scene" hidden aria-labelledby="big-question">
     <hgroup>
      <h2 id="big-question"></h2>
@@ -1881,6 +2050,298 @@ const passMotion=(()=>{
  return {visit,changeTheme,scene}
 })()
 
+// A toy regression problem. Only the 24 observed scores enter the model.
+// Each radial basis unit is centered on a sampled well. The readout is
+// fitted locally by minimizing a regularized squared error.
+function estimateWells(samples){
+ const n=samples.length
+ const avg=samples.reduce((sum,s)=>sum+s.score,0)/n
+ const features=i=>samples.map(({index:j})=>{
+  const dx=i%12-j%12,dy=Math.floor(i/12)-Math.floor(j/12)
+  return Math.exp(-(dx*dx+dy*dy)/(2*1.52*1.52))
+ })
+ const phi=samples.map(s=>features(s.index))
+ const weights=new Float64Array(n)
+ for(let step=0;step<80;step++){
+  const delta=new Float64Array(n)
+  for(let i=0;i<n;i++){
+   let residual=samples[i].score-avg
+   for(let j=0;j<n;j++)residual-=phi[i][j]*weights[j]
+   for(let j=0;j<n;j++)delta[j]+=phi[i][j]*residual
+  }
+  for(let j=0;j<n;j++)weights[j]+=.038*(delta[j]-.085*weights[j])
+ }
+ const observed=new Set(samples.map(s=>s.index))
+ return Array.from({length:96},(_,i)=>i).filter(i=>!observed.has(i)).map(index=>({
+  index,estimate:features(index).reduce((sum,x,k)=>sum+x*weights[k],avg)
+ })).sort((a,b)=>b.estimate-a.estimate).slice(0,3).map(x=>x.index)
+}
+function createPlateRound(){
+ const random=Math.random
+ const peaks=Array.from({length:4},(_,j)=>({x:.6+random()*9.8,y:.4+random()*6.2,
+  width:2.5+random()*4.5,height:j===0?75:25+random()*36}))
+ const raw=Array.from({length:96},(_,i)=>peaks.reduce((s,p)=>{
+  const dx=i%12-p.x,dy=Math.floor(i/12)-p.y
+  return s+p.height*Math.exp(-(dx*dx+dy*dy)/p.width)
+ },9+random()*14))
+ const max=Math.max(...raw)
+ const scores=raw.map(v=>Math.max(1,Math.round(98*v/max)))
+ // Stratify across the plate without looking at the score of any well.
+ const known=Array.from({length:24},(_,j)=>24*Math.floor(j/6)+2*(j%6)+(random()<.5?0:12)+(random()<.5?0:1))
+ const candidates=estimateWells(known.map(index=>({index,score:scores[index]})))
+ return {scores,known,candidates}
+}
+
+function createPlate(){
+ const section=$('bits-scene'),svg=$('well-plate'),motion=$('plate-motion'),action=$('plate-next')
+ const explain=$('plate-explain'),method=$('plate-method'),info=$('well-info')
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ let round=null,active=false,paused=reduce.matches,inView=true,choice=-1,focus=0,pointer=-1
+ let stage='ready',timers=[],buttons=[],wells=[]
+ const name=i=>'ABCDEFGH'[Math.floor(i/12)]+(i%12+1)
+ const xy=i=>[42+38*(i%12),39+36.5*Math.floor(i/12)]
+ const projected=i=>{const [x,y]=xy(i);return [40+x-.105*y,134+.86*y]}
+ const known=i=>round.known.includes(i)
+ const exposed=i=>known(i)||stage==='result'&&(i===choice||i===round.candidates[0])
+ const svgIcon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">'+d+'</svg>'
+ const dice=svgIcon('<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 8h.1M16 16h.1M12 12h.1M8 16h.1M16 8h.1" stroke-width="2.7"/>')
+ const reset=svgIcon('<path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6"/>')
+ const swipe='<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9Q86-2 194 6Q182 6 169 11" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round"/></svg>'
+ const ink=t=>'<span class="ink">'+t+swipe+'</span>'
+ const definition=`<defs>
+ <linearGradient id="wp-face" x2=".2" y2="1"><stop stop-color="var(--wp-glass)"/><stop offset="1" stop-color="var(--wp-rim)"/></linearGradient>
+ <linearGradient id="wp-wall" x2="1" y2="0"><stop stop-color="#3666db"/><stop offset=".09" stop-color="#87b9ff"/><stop offset=".42" stop-color="#508bec"/><stop offset=".88" stop-color="#88b8ff"/><stop offset="1" stop-color="#2d54cd"/></linearGradient>
+ <linearGradient id="wp-well" x2=".18" y2="1"><stop stop-color="var(--wp-hole)"/><stop offset=".64" stop-color="var(--wp-water)"/><stop offset="1" stop-color="var(--wp-shine)"/></linearGradient>
+ <linearGradient id="wp-juice" x2=".35" y2="1"><stop stop-color="#fff" stop-opacity=".6"/><stop offset=".53" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#0e25be" stop-opacity=".32"/></linearGradient>
+ <radialGradient id="wp-shadow"><stop stop-color="var(--wp-pen)" stop-opacity=".27"/><stop offset="1" stop-color="var(--wp-pen)" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wp-brain" x2="0" y2="1"><stop stop-color="#fa9755"/><stop offset="1" stop-color="#ed561f"/></linearGradient>
+ <path id="wp-shell" d="M22 0H476Q488 0 488 12V305Q488 318 475 318H13Q0 318 0 305V22Z"/>
+ <g id="wp-recess">
+  <circle cy="1" r="15.65" fill="var(--wp-shine)"/>
+  <circle r="15" fill="url(#wp-well)" stroke="var(--wp-edge)" stroke-width="1.15"/>
+  <path d="M-11 5Q0 18 11 5" stroke="var(--wp-shine)" stroke-width="1.4" fill="none"/>
+ </g>
+ <g id="wp-drop">
+  <circle cy="1.1" r="12.25" fill="currentColor"/>
+  <circle cy="1.1" r="12.25" fill="url(#wp-juice)"/>
+  <path d="M-8 -4Q-5 -8 -1 -8" fill="none" stroke="white" stroke-opacity=".85" stroke-width="2.3" stroke-linecap="round"/>
+ </g>
+ <path id="wp-spark" d="M0-11Q1.6-1.6 10 0Q1.6 1.6 0 11Q-1.6 1.6-10 0Q-1.6-1.6 0-11Z"/>
+ </defs>`
+ const levels=[[100,167,234,302,369,436],[157,231,305,379],[204,268,332]]
+ const heights=[101,59,17]
+ const point=(l,j)=>[levels[l][j],heights[l]]
+ function diagram(){
+  let lines='',lights='',nodes=''
+  const edge=(from,to,delay,important=false)=>{
+   const mid=(from[1]+to[1])/2
+   const d=`M${from}C${from[0]} ${mid},${to[0]} ${mid},${to}`
+   lines+=`<path class="wp-wire${important?' wp-feeder':''}" d="${d}"/>`
+   if(delay>=0)lights+=`<path class="wp-current" style="--wait:${delay}s" pathLength="100" d="${d}"/>`
+  }
+  levels.forEach((xs,l)=>xs.forEach((x,j)=>{
+   const [cx,cy]=point(l,j)
+   if(l===0)edge(projected(round.known[j+(j%3)*6]),[cx,cy],.11*j,true)
+   else levels[l-1].forEach((xx,k)=>{
+    if(Math.abs(xx-cx)<163)edge(point(l-1,k),[cx,cy],(j+k)%3===1?.81*l+.105*j:-1)
+   })
+   const r=l===2?8.4:l===1?7.3:6.2
+   nodes+=`<g transform="translate(${cx} ${cy})" class="wp-node ${l===2?'output':''}" style="--wait:${.8*l+.095*j+.58}s">
+    <circle class="wp-ping" r="${r+5}"/><circle class="wp-halo" r="${r+3.6}"/>
+    <circle class="wp-neuron" r="${r}"/><circle cx="-2.3" cy="-2.4" r="1.65" fill="white" opacity=".65"/></g>`
+  }))
+  return `<g aria-hidden="true" class="wp-net">${lines}${lights}${nodes}
+   <use href="#wp-spark" transform="translate(96 43) scale(.88)" fill="var(--accent)"/>
+   <use href="#wp-spark" transform="translate(123 29) scale(.32)" fill="var(--accent)"/>
+   <use href="#wp-spark" transform="translate(443 60) scale(.66)" fill="var(--warm)"/>
+   <circle cx="421" cy="39" r="2.7" fill="var(--warm)"/></g>`
+ }
+ function build(){
+  let grid='',labels='',targets=''
+  for(let i=0;i<96;i++){
+   const [x,y]=xy(i)
+   if(i<12)labels+=`<text x="${x}" y="16">${i+1}</text>`
+   if(i%12===0)labels+=`<text x="14" y="${y+4.5}">${'ABCDEFGH'[i/12]}</text>`
+   targets+=`<g class="wp-cell" data-well="${name(i)}" data-i="${i}" transform="translate(${x} ${y})" role="button" tabindex="${i===focus?0:-1}">
+    <rect x="-19" y="-18.25" width="38" height="36.5" fill="transparent"/>
+    <circle class="wp-aim" r="16.9"/>
+   </g>`
+   grid+=`<g class="wp-vessel" transform="translate(${x} ${y})">
+    <use href="#wp-recess"/>
+    <use class="wp-liquid" href="#wp-drop"/>
+    <circle class="wp-ai-ring" r="15.6"/><circle class="wp-you" r="17.4"/>
+    <circle class="wp-winner" r="12.7" fill="url(#wp-brain)"/>
+    <use class="wp-winner" href="#wp-spark" fill="white" transform="scale(.8)"/>
+   </g>`
+  }
+  svg.innerHTML=definition+`<ellipse aria-hidden="true" cx="254" cy="417" rx="250" ry="25" fill="url(#wp-shadow)"/>
+   <g class="wp-float" aria-hidden="true">
+    <g transform="matrix(1 0 -.105 .86 40 134)">
+     <g aria-hidden="true">
+      <use href="#wp-shell" transform="translate(0 17)" fill="url(#wp-wall)" stroke="var(--wp-pen)" stroke-width="2.4"/>
+      <path d="M0 300V322Q0 335 13 335H475Q488 335 488 322V300" fill="url(#wp-wall)" stroke="var(--wp-pen)" stroke-width="2.4"/>
+      <path d="M9 326H477" stroke="#cee5ff" opacity=".83" stroke-width="1.7"/>
+      <use href="#wp-shell" fill="url(#wp-face)" stroke="var(--wp-pen)" stroke-width="2.4"/>
+      <path d="M4 305V24L24 4H475Q484 4 484 14" fill="none" stroke="var(--wp-shine)" stroke-width="3"/>
+      <path d="M10 18L20 8" stroke="var(--warm)" stroke-width="5" stroke-linecap="round"/>
+      <g class="wp-labels">${labels}</g>
+     </g>
+     ${grid}
+    </g>${diagram()}<g id="wp-rays" aria-hidden="true"></g>
+   </g><g transform="matrix(1 0 -.105 .86 40 134)">${targets}</g>`
+  buttons=Array.from(svg.querySelectorAll('[data-well]'))
+  wells=Array.from(svg.querySelectorAll('.wp-vessel'))
+ }
+ function readout(){
+  const i=pointer>=0?pointer:svg.contains(document.activeElement)?focus:-1
+  $('well-readout').textContent=i<0?tr('24 孔已知','24 observed'):name(i)+' · '+(exposed(i)?round.scores[i]:tr('未知','?'))
+ }
+ function paint(){
+  wells.forEach((el,i)=>{
+   const rank=stage==='result'?round.candidates.indexOf(i):-1
+   el.classList.toggle('wp-known',exposed(i))
+   const score=round.scores[i]
+   el.style.color=exposed(i)?`hsl(${204+.27*score} 88% ${79-.405*score}%)`:''
+   el.classList.toggle('wp-selected',i===choice)
+   el.classList.toggle('wp-first',rank===0)
+   el.classList.toggle('wp-suggest',rank>=0)
+   const value=exposed(i)?tr('得分 ','score ')+round.scores[i]:tr('未测','unobserved')
+   const who=(i===choice?tr('，你的选择',', your pick'):'')+(rank<0?'':tr('，AI 第 '+(rank+1)+' 选择',', AI rank '+(rank+1)))
+   buttons[i].setAttribute('aria-label',name(i)+' · '+value+who)
+  })
+  readout()
+ }
+ function updateMotion(){
+  section.classList.toggle('wp-still',paused||!active||!inView||document.hidden)
+  motion.classList.toggle('stopped',paused)
+  label(motion,paused?tr('播放动画','Play animation'):tr('暂停动画','Pause animation'))
+ }
+ function showInfo(){
+  const done=stage==='result',running=stage==='revealing'
+  section.dataset.phase=stage
+  if(done){
+   const ai=round.candidates[0],me=round.scores[choice],opp=round.scores[ai],d=me-opp
+   const verdict=choice===ai?tr('你和 AI 选中了同一孔！','Great minds think alike!'):
+    d===0?tr('不同的孔，相同的得分！','Different wells, same score!'):
+    d>0?tr('你领先 '+d+' 分！','You win by '+d+'!'):tr('AI 领先 '+(-d)+' 分','AI wins by '+(-d)+'.')
+   const score=(who,i,n)=>`<span class="wp-line">${who} <b>${name(i)}</b><strong>${n}</strong></span>`
+   info.innerHTML=`<div class="wp-scores">${score(tr('你','You'),choice,me)}${score('AI',ai,opp)}</div><div class="wp-result">${verdict}</div>`
+  }else if(running){
+   info.textContent=tr('你选了 '+name(choice)+'，正在揭晓 AI 的选择…','You picked '+name(choice)+'. Revealing the AI’s choice…')
+  }else{
+   info.textContent=tr('点选任意一孔，和 AI 比比谁的得分更高。','Pick a well and see if you can outscore the AI.')
+  }
+  action.innerHTML=done?reset+tr('换一盘','New plate'):dice+tr('随机选一孔','Pick for me')
+  action.setAttribute('aria-disabled',String(running))
+  explain.textContent=tr('AI 怎么选？','How does it work?')
+  const ranks=done?tr('本轮候选孔按预测得分排序为 ','Predicted order: ')+round.candidates.map(name).join(' → ')+tr('。','. '):''
+  method.textContent=ranks+tr('蓝色越深，模拟得分越高。小型神经网络只看 24 个已知孔的位置和得分，提前给其余 72 孔排序。橙圈标出前三名，星标是 AI 首选。比较你和 AI 所选孔的模拟得分，满分 100。','Darker blue means a higher simulated score. A small neural network learns from the positions and scores of 24 wells, then ranks the other 72 before you choose. Orange rings mark its top three. The star marks its pick. Both picks receive a simulated score out of 100.')
+ }
+ function localize(){
+  const zh='如果只能再做一次实验，你会选择哪一个？',en='If you had one more experiment, which would you choose?'
+  $('bits-question').innerHTML=tr('如果只能再做一次实验，<br>你会选择'+ink('哪一个')+'？','If you had '+ink('one more')+' experiment, which would you choose?')
+  $('bits-translation').textContent=tr(en,zh)
+  $('bits-translation').lang=tr('en','zh-CN')
+  $('plate-name').textContent=tr('96 孔板','96 wells')
+  $('plate-scale').textContent=tr('模拟得分','Simulated score')
+  $('well-keyboard').textContent=tr('用方向键移动，按回车键或空格键选孔。蓝色越深，已知得分越高。','Use arrow keys to move. Press Enter or Space to choose. Darker blue means a higher known score.')
+  svg.setAttribute('aria-label',tr('96 孔板模拟实验','Simulated 96-well plate'))
+  paint();showInfo();updateMotion()
+ }
+ function clearTimers(){for(const id of timers)clearTimeout(id);timers=[]}
+ function finish(){
+  clearTimers()
+  $('wp-rays').replaceChildren()
+  stage='result'
+  paint();showInfo()
+ }
+ function pick(i){
+  if(!active||stage==='revealing')return
+  choice=i
+  if(paused||document.hidden||!inView||stage==='result'){finish();return}
+  stage='revealing'
+  paint();showInfo()
+  const rays=$('wp-rays')
+  const [x,y]=projected(i)
+  const route=(a,b,k)=>`<path d="M${a} C${a[0]} ${a[1]*.45+b[1]*.55},${b[0]} ${a[1]*.45+b[1]*.55},${b}" class="wp-trace" style="--delay:${k}ms" pathLength="100"/>`
+  let lines=route([x,y],point(2,1),0)
+  for(let j=2;j>=0;j--){
+   const mark=round.candidates[j],delay=430+(2-j)*158
+   lines+=route(point(2,[1,2,0][j]),projected(mark),delay)
+   timers.push(setTimeout(()=>wells[mark].classList.add('wp-suggest'),delay+380))
+  }
+  rays.innerHTML=lines
+  timers.push(setTimeout(finish,1280))
+ }
+ function newRound(){
+  clearTimers()
+  round=createPlateRound()
+  choice=pointer=-1;stage='ready';focus=41
+  build();localize()
+ }
+ function move(i){
+  if(i<0||i>95)return
+  buttons[focus].setAttribute('tabindex','-1')
+  focus=i
+  buttons[i].setAttribute('tabindex','0')
+  buttons[i].focus({preventScroll:true})
+  readout()
+ }
+ svg.addEventListener('keydown',e=>{
+  const el=e.target.closest('[data-well]')
+  if(!el)return
+  const i=Number(el.dataset.i)
+  const keys={ArrowRight:i%12<11?i+1:i,ArrowLeft:i%12>0?i-1:i,ArrowUp:i-12,ArrowDown:i+12,
+   Home:e.ctrlKey?0:i-i%12,End:e.ctrlKey?95:i-i%12+11}
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();pointer=-1;move(keys[e.key])}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)pick(i)}
+ })
+ svg.addEventListener('click',e=>{
+  const well=e.target.closest('[data-well]')
+  if(!well||stage==='revealing')return
+  const i=Number(well.dataset.i)
+  move(i);pick(i)
+ })
+ svg.addEventListener('pointerover',e=>{
+  const well=e.target.closest('[data-well]')
+  pointer=well?Number(well.dataset.i):-1;readout()
+ })
+ svg.addEventListener('pointerleave',()=>{pointer=-1;readout()})
+ svg.addEventListener('focusin',readout)
+ svg.addEventListener('focusout',()=>queueMicrotask(readout))
+ action.onclick=()=>{
+  if(stage==='result'){newRound();return}
+  if(stage!=='ready')return
+  const pool=buttons.map((_,i)=>i).filter(i=>!known(i))
+  pick(pool[Math.floor(Math.random()*pool.length)])
+ }
+ explain.onclick=()=>{method.hidden=!method.hidden;explain.setAttribute('aria-expanded',String(!method.hidden))}
+ function pause(v){
+  paused=v
+  if(paused&&stage==='revealing')finish()
+  updateMotion()
+ }
+ motion.onclick=()=>pause(!paused)
+ reduce.addEventListener('change',()=>pause(reduce.matches))
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&stage==='revealing')finish()
+  updateMotion()
+ })
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting
+  updateMotion()
+ }).observe(svg)
+ return show=>{
+  section.hidden=!show;active=show
+  if(show){if(!round)newRound();else localize()}
+  else{
+   if(stage==='revealing')finish()
+   pointer=-1;updateMotion()
+  }
+ }
+}
+
+
 const data=JSON.parse(document.getElementById('research-data').textContent),profile=data.profile
 const $=id=>document.getElementById(id)
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -2108,13 +2569,15 @@ function renderCV(){
    const level=education&&val(x.level)?' <span class="study-level">'+tx(x.level)+'</span>':''
    const advisor=education&&val(x.advisor)?'<p class="advisor"><span>'+tr('导师','Advisor')+'</span> '+tx(x.advisor)+'</p>':''
    const result=x.type==='researchProject'&&x.outcome?'<div class="cv-outcome"><strong>'+tr('项目成果','Project outcome')+'</strong><cite lang="en">'+projectText(x.outcome)+'</cite></div>':''
-   return `<div class="cv-item"><time>${lang==='en'&&x.dateEn?esc(x.dateEn):dateString(x.date)}</time><div><h3>${heading}${level}</h3>${val(x.summary)?'<p>'+tx(x.summary)+'</p>':''}${advisor}${result}${val(x.tags)?'<div class="meta">'+tx(x.tags)+'</div>':''}</div></div>`
+   const role=x.type==='researchProject'&&val(x.role)?'<strong class="cv-role">'+tx(x.role)+'</strong>':''
+   const summary=val(x.summary)||role?'<p>'+(val(x.summary)&&role?'<span>'+tx(x.summary)+'</span> ':tx(x.summary))+role+'</p>':''
+   return `<div class="cv-item"><time>${lang==='en'&&x.dateEn?esc(x.dateEn):dateString(x.date)}</time><div><h3>${heading}${level}</h3>${summary}${advisor}${result}${val(x.tags)?'<div class="meta">'+tx(x.tags)+'</div>':''}</div></div>`
   }).join('')}</section>`
  }
  const section=(kind,zh,en)=>block(tr(zh,en),data.cv.filter(x=>x.type===kind))
  $('cv').innerHTML=`<div class="toolbar"><a href="#home" class="text-link">${icon('home')}${tr('回到主页','Home')}</a><button class="button primary" id="print" type="button">${icon('print')}${tr('打印 / 保存 PDF','Print / Save PDF')}</button></div>
  <div class="cv-identity"><div class="eyebrow">${tr('个人简历','Curriculum vitae')}</div><h1>${tx(profile.name)}</h1><p class="discipline">${tx(profile.byline)}</p><div class="cv-links">${contacts(true)}</div>${val(profile.cvIntro)?'<p>'+tx(profile.cvIntro)+'</p>':''}
- ${renderInterests()}${val(profile.focus)?'<p><b>'+tr('近期关注　','Current focus · ')+'</b>'+tx(profile.focus)+'</p>':''}</div>`+
+ ${renderInterests()}${val(profile.focus)?'<div class="cv-interests cv-vision"><h2>'+tr('研究愿景','Research vision')+'</h2><p>'+tx(profile.focus)+'</p></div>':''}</div>`+
  section('education','教育背景','Education')+section('researchProject','项目经历','Research projects')+section('experience','研究经历','Research experience')+section('publication','论文与报告','Publications & reports')+
  block(pageName('publications'),papers.filter(x=>x.cv).map(x=>({...x,summary:[paperStatus(x),pubInfo(x)].filter(Boolean).join(' · '),url:pubLinks(x)[0]?.[0]||''})))+
  block(tr('精选项目','Selected projects'),data.projects.filter(x=>x.cv))+
@@ -2129,6 +2592,7 @@ function renderCV(){
  $('print').onclick=()=>window.print()
 }
 const setEncore=createEncore()
+const setPlate=createPlate()
 let page='home'
 function render(){
  document.documentElement.lang=tr('zh-CN','en')
@@ -2153,6 +2617,7 @@ function show(next){
  $('journal').hidden=next!=='journal'
  $('projects').hidden=!isWorld
  passMotion.scene(next==='atoms',lang==='zh')
+ setPlate(next==='bits')
  $('publications').hidden=next!=='publications'
  for(const a of $('navigation').children){
   if(page===a.dataset.page)a.setAttribute('aria-current','page')
