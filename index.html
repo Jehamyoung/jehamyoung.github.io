@@ -132,6 +132,17 @@ footer{margin-top:10px;border-top:1px solid var(--line)}
 :lang(en) .cv section h2{font-size:2rem}
 .cv-item{display:grid;grid-template-columns:minmax(110px,20%) 1fr;gap:20px;margin:20px 0;break-inside:avoid}
 .cv-item h3{font-size:1.09rem;line-height:1.55;font-weight:650;margin-bottom:4px}
+.cv-item>div{min-width:0}
+.cv-item h3:not(:has(.study-level)),.cv-outcome cite,.cv-item p{text-wrap:balance}
+.cv-item:has(.cv-outcome) h3:lang(zh){word-break:keep-all}
+.cv-term{display:inline-block;max-width:100%}
+.study-level{display:inline-block;vertical-align:.11em;color:var(--accent);font-size:.8em;font-weight:570;line-height:1.2;margin-left:.86em;padding-left:.86em;border-left:1px solid var(--edge)}
+@media screen and (max-width:540px){html[lang=en] .study-level{display:block;margin:4px 0 6px;border:0;padding:0}}
+.cv .advisor{font-size:.95em;color:var(--ink)}
+.advisor span{color:var(--muted);margin-right:.7em}
+.cv-outcome{margin-top:12px;padding:0 0 0 16px;border-left:2px solid var(--accent)}
+.cv-outcome strong{display:block;color:var(--accent);font-weight:600;font-size:.85em;margin-bottom:3px}
+.cv-outcome cite{display:block;color:var(--ink);font:italic 1.06em/1.45 Georgia,serif}
 .cv-item time{font:1rem/1.7 var(--mono);color:var(--sub)}
 .cv-item .meta{margin:5px 0;font-size:.92rem}
 .cv-item a{display:inline-flex;align-items:baseline;gap:8px}
@@ -236,14 +247,15 @@ footer{margin-top:10px;border-top:1px solid var(--line)}
 }
 @page{size:A4;margin:17mm}
 @media print{
- :root,:root.night{--paper:#fff;--ink:#141a27;--muted:#313949;--accent:#153999;--line:#cdd0db;--sub:#374457;color-scheme:light}
+ :root,:root.night{--paper:#fff;--ink:#141a27;--muted:#313949;--accent:#153999;--line:#cdd0db;--edge:#cdd0db;--sub:#374457;color-scheme:light}
  header,footer,.toolbar,.skip,#portfolio,.cv .ico,.cv .button,.cv .split{display:none!important}
  #cv[hidden],#cv{display:block!important}
  body{display:block;min-height:0;font-size:10.5pt}.cv{width:100%;max-width:none;padding:0}.cv h1{font-size:34pt;margin-bottom:7pt}.cv .eyebrow{font-size:10pt;margin-bottom:8pt}
  .cv-links{margin:8pt 0 13pt;gap:4pt 15pt}
  .cv .text-link{font-size:10pt}.cv section{padding-top:13pt;margin-top:17pt}
  .cv section h2,:lang(en) .cv section h2{font-size:15pt;break-after:avoid}
- .cv-item{display:grid;grid-template-columns:29mm 1fr;gap:5mm;margin:10pt 0}
+ .cv-item{display:grid;grid-template-columns:32mm 1fr;gap:5mm;margin:10pt 0}
+ .cv-outcome{margin-top:6pt;padding-left:9pt}.cv-outcome cite{font-size:10.5pt;line-height:1.35}
  .cv-item h3{font-size:11pt;margin-bottom:3pt}.cv-item time,.cv-item .meta{font-size:9.5pt}.cv p{line-height:1.6}
  .cv-links a{display:inline;overflow-wrap:anywhere}.cv-links a[href^="http"]:after{content:"   " attr(href);color:#404858;font:9pt var(--sans)}
 }
@@ -1062,7 +1074,70 @@ footer #contact{justify-content:flex-end}
       "demo": ""
     }
   ],
-  "cv": [],
+  "cv": [
+    {
+      "id": "whu-pharmacy",
+      "type": "education",
+      "date": "2026 至今",
+      "dateEn": "2026–present",
+      "title": {
+        "zh": "武汉大学",
+        "en": "Wuhan University"
+      },
+      "level": {
+        "zh": "研究生",
+        "en": "Graduate"
+      },
+      "summary": {
+        "zh": "药学院 · 药学",
+        "en": "School of Pharmaceutical Sciences · Pharmacy"
+      },
+      "advisor": {
+        "zh": "林映甫",
+        "en": "Yingfu Lin"
+      },
+      "url": ""
+    },
+    {
+      "id": "whut-pharmaceutical-engineering",
+      "type": "education",
+      "date": "2022–2026",
+      "dateEn": "2022–2026",
+      "title": {
+        "zh": "武汉理工大学",
+        "en": "Wuhan University of Technology"
+      },
+      "level": {
+        "zh": "本科",
+        "en": "Undergraduate"
+      },
+      "summary": {
+        "zh": "化学化工与生命科学学院 · 制药工程",
+        "en": "School of Chemistry, Chemical Engineering and Life Sciences · Pharmaceutical Engineering"
+      },
+      "advisor": {
+        "zh": "张方林",
+        "en": "Fanglin Zhang"
+      },
+      "url": ""
+    },
+    {
+      "id": "mof-stability-design",
+      "type": "researchProject",
+      "date": "本科期间",
+      "dateEn": "Undergraduate",
+      "title": {
+        "zh": "基于 Transformer 架构 MOF 材料稳定性预测模型及智能分子设计",
+        "en": "Transformer-based stability prediction for metal–organic frameworks and intelligent molecular design"
+      },
+      "summary": {
+        "zh": "省级大学生创新训练项目",
+        "en": "Provincial Undergraduate Innovation Training Project"
+      },
+      "outcome": "Integrating crystal graph convolutional neural network-based classifier with multi-fidelity simulation screening for stable high-performance MOFs of hydrogen storage",
+      "url": ""
+    }
+  ],
   "publications": []
 }</script>
 </head>
@@ -1979,18 +2054,24 @@ function renderPublications(){
  }).join('')||zero('publications')
 }
 function renderCV(){
+ const projectText=obj=>tx(obj).replace(/\b[a-z]+(?:[-–][a-z]+)+\b/gi,'<span class="cv-term">$&</span>')
  const block=(label,rows)=>{
   if(!rows.length)return ''
   return `<section><h2>${label}</h2>${rows.map(x=>{
-   const heading=safe(x.url)?`<a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${tx(x.title)}${icon('link')}</a>`:tx(x.title)
-   return `<div class="cv-item"><time>${lang==='en'&&x.dateEn?esc(x.dateEn):dateString(x.date)}</time><div><h3>${heading}</h3>${val(x.summary)?'<p>'+tx(x.summary)+'</p>':''}${val(x.tags)?'<div class="meta">'+tx(x.tags)+'</div>':''}</div></div>`
+   const title=x.type==='researchProject'?projectText(x.title):tx(x.title)
+   const heading=safe(x.url)?`<a target="_blank" rel="noopener noreferrer" href="${esc(x.url)}">${title}${icon('link')}</a>`:title
+   const education=x.type==='education'
+   const level=education&&val(x.level)?' <span class="study-level">'+tx(x.level)+'</span>':''
+   const advisor=education&&val(x.advisor)?'<p class="advisor"><span>'+tr('导师','Advisor')+'</span> '+tx(x.advisor)+'</p>':''
+   const result=x.type==='researchProject'&&x.outcome?'<div class="cv-outcome"><strong>'+tr('项目成果','Project outcome')+'</strong><cite lang="en">'+projectText(x.outcome)+'</cite></div>':''
+   return `<div class="cv-item"><time>${lang==='en'&&x.dateEn?esc(x.dateEn):dateString(x.date)}</time><div><h3>${heading}${level}</h3>${val(x.summary)?'<p>'+tx(x.summary)+'</p>':''}${advisor}${result}${val(x.tags)?'<div class="meta">'+tx(x.tags)+'</div>':''}</div></div>`
   }).join('')}</section>`
  }
  const section=(kind,zh,en)=>block(tr(zh,en),data.cv.filter(x=>x.type===kind))
  $('cv').innerHTML=`<div class="toolbar"><a href="#home" class="text-link">${icon('home')}${tr('回到主页','Home')}</a><button class="button primary" id="print" type="button">${icon('print')}${tr('打印 / 保存 PDF','Print / Save PDF')}</button></div>
  <div class="cv-identity"><div class="eyebrow">${tr('个人简历','Curriculum vitae')}</div><h1>${tx(profile.name)}</h1><p class="discipline">${tx(profile.byline)}</p><div class="cv-links">${contacts(true)}</div>${val(profile.cvIntro)?'<p>'+tx(profile.cvIntro)+'</p>':''}
  ${val(profile.focus)?'<p><b>'+tr('近期关注　','Current focus · ')+'</b>'+tx(profile.focus)+'</p>':''}</div>`+
- section('education','教育背景','Education')+section('experience','研究经历','Research experience')+section('publication','论文与报告','Publications & reports')+
+ section('education','教育背景','Education')+section('researchProject','项目经历','Research projects')+section('experience','研究经历','Research experience')+section('publication','论文与报告','Publications & reports')+
  block(pageName('publications'),papers.filter(x=>x.cv).map(x=>({...x,summary:[paperStatus(x),pubInfo(x)].filter(Boolean).join(' · '),url:pubLinks(x)[0]?.[0]||''})))+
  block(tr('精选项目','Selected projects'),data.projects.filter(x=>x.cv))+
  section('award','荣誉与奖励','Honors & awards')+section('service','学术服务','Academic service')+
