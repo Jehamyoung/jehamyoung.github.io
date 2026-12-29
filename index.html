@@ -319,7 +319,13 @@ main:has(#home:not([hidden])){display:grid;align-content:center}
 .paper .tag{font-size:.84rem;line-height:1.35;background:var(--light);color:var(--accent);border-radius:5px;padding:3px 8px;font-weight:600}
 .paper .preprint{background:var(--wash);color:var(--muted)}
 .cv-identity .discipline{font-weight:550;font-size:1.07rem;color:var(--accent);margin-top:12px}
-#credit{min-width:0;overflow-wrap:anywhere}
+#credit{min-width:0;overflow-wrap:anywhere;gap:1em}
+#site-visits{border-inline-start:1px solid var(--line);padding-inline-start:1em;font-size:.94em;line-height:1.32}
+#site-visits b{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:620}
+@media(max-width:840px){
+ #credit{flex-direction:column;align-items:flex-start;gap:3px;line-height:1.33}
+ #site-visits{border:0;padding:0;font-size:1em}
+}
 .foot{min-height:75px;padding:21px 0;font-size:.88rem}
 #contact .text-link{font-size:.91rem}
 #journal .section-head{margin-bottom:24px}
@@ -1158,7 +1164,10 @@ footer #contact{justify-content:flex-end}
  </div>
  <article class="wrap cv" id="cv" hidden></article>
 </main>
-<footer><div class="wrap foot"><div id="credit"></div><div id="contact"></div></div>
+<footer><div class="wrap foot">
+ <div id="credit"><span id="copyright"></span><span id="site-visits" hidden></span></div>
+ <div id="contact"></div>
+</div>
 <div id="encore" hidden>
  <button id="peek" type="button" data-mood="smile" aria-controls="encore-card" aria-expanded="false">
   <svg class="portrait" viewBox="383 330 462 710" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -1620,6 +1629,40 @@ const worldName=world=>world==='bits'?tr('和虚拟世界的交互','Virtual wor
 const pageName=k=>({home:tr('研究主页','Research Portfolio'),bits:worldName('bits'),atoms:worldName('atoms'),journal:tr('里程碑','Milestones'),cv:tr('个人简历','CV'),publications:tr('出版物','Publications')})[k]
 const back=()=>'<a class="text-link" href="#home">'+icon('home')+tr('回到主页','Home')+'</a>'
 const pairName=()=>tr('不对称催化示意图，左侧为 (R)-1-苯乙醇，右侧是它的镜像 (S)-1-苯乙醇','Asymmetric catalysis illustrated by a pair of mirror images, (R)-1-phenylethanol on the left and (S)-1-phenylethanol on the right')
+let siteVisits=null
+function renderVisits(){
+ if(siteVisits===null)return
+ const counter=$('site-visits')
+ const number=document.createElement('b')
+ number.textContent=siteVisits.toLocaleString(tr('zh-CN','en-US'))
+ if(lang==='zh')counter.replaceChildren('累计访问 ',number,' 次')
+ else counter.replaceChildren(number,siteVisits===1?' visit':' visits')
+ counter.title=tr('全站累计访问次数。打开或刷新计一次，站内切换不重复计数。由 Count API 提供。','Total site visits. Opening or refreshing counts once. Navigation within the site does not. Powered by Count API.')
+ counter.hidden=false
+}
+// Only the public site counts. No visitor identifier, cookies, referrer or third-party scripts.
+async function countVisit(){
+ if(location.origin!=='https://jehamyoung.github.io'||!['/','/index.html'].includes(location.pathname)||window.self!==window.top)return
+ if(document.visibilityState!=='visible'){
+  document.addEventListener('visibilitychange',countVisit,{once:true})
+  return
+ }
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),5500)
+ try{
+  const response=await fetch('https://countapi.mileshilliard.com/api/v1/hit/jehamyoung_github_io_views_a5ca5126d5',{
+   credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',signal:ctrl.signal
+  })
+  if(!response.ok)return
+  const {value}=await response.json()
+  if(!['number','string'].includes(typeof value)||!/^\d+$/.test(value))return
+  const n=Number(value)
+  if(!Number.isSafeInteger(n)||n<1)return
+  siteVisits=n
+  renderVisits()
+ }catch{
+  // An unavailable counter is hidden. Retrying a hit could count the same visit twice.
+ }finally{clearTimeout(timeout)}
+}
 function renderHome(){
  $('chiral-pair').setAttribute('aria-label',pairName())
  $('brand').textContent=val(profile.name)
@@ -1633,7 +1676,8 @@ function renderHome(){
  $('intro').textContent=val(profile.intro)
  for(const world of ['bits','atoms'])$(world+'-label').textContent=worldName(world)
  $('journal-title').textContent=pageName('journal')
- $('credit').innerHTML='<span>© '+new Date().getFullYear()+' '+tx(profile.name)+'</span>'
+ $('copyright').textContent='© '+new Date().getFullYear()+' '+val(profile.name)
+ renderVisits()
  $('contact').innerHTML=contacts(false)
  $('trail').innerHTML=back()
 }
@@ -1848,6 +1892,7 @@ $('more').onclick=()=>{
 window.addEventListener('hashchange',()=>navigate())
 render()
 navigate(true)
+countVisit()
 document.fonts.ready.then(()=>{if(/^#(entry-|work-)/.test(location.hash))$(location.hash.slice(1))?.scrollIntoView({block:'start',behavior:'instant'})})
 
 
