@@ -787,6 +787,43 @@ footer #contact{justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){.well-study *{transition:none!important}}
 
 
+/* A ring in front of the letters and a second arc behind them. */
+#home{position:relative}
+#name .cosmos{position:relative;isolation:isolate;display:inline-block;vertical-align:baseline;white-space:nowrap;padding:0;margin:0;border:none;font:inherit;letter-spacing:inherit;color:inherit;line-height:inherit;appearance:none;border-radius:.17em;overflow:visible}
+#name .cosmos>*{pointer-events:none}
+.cosmos .star-letters{position:relative;display:inline-block;letter-spacing:inherit}
+.cosmos .word-orbit{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:1em;overflow:visible}
+.cosmos .ring-back{stroke:var(--accent);stroke-width:1.65;opacity:.52}
+.cosmos .ring-front{stroke:#608afc;stroke-width:2.25}
+.night .cosmos .ring-front{stroke:#739bff}
+.cosmos .sky-planet{color:var(--warm)}
+#home:has(.cosmos) .glow-left circle{visibility:hidden}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ #name .cosmos{--sky-a:#101b49;--sky-b:#274dce;--sky-c:#162254;--sky-dust:#e8f6ff}
+ .night #name .cosmos{--sky-a:#e6eaff;--sky-b:#90caff;--sky-c:#e0deff;--sky-dust:#345bee}
+ .cosmos .star-letters{
+  background-image:radial-gradient(circle at 17% 38%,var(--sky-dust) 0 .012em,transparent .022em),radial-gradient(circle at 65% 63%,var(--sky-dust) 0 .008em,transparent .015em),radial-gradient(circle at 28% 31%,var(--sky-dust) 0 .006em,transparent .012em),linear-gradient(128deg,var(--sky-a) 15%,var(--sky-b) 44%,var(--sky-c) 60%,var(--sky-a) 92%);
+  background-size:.67em .56em,.47em .62em,.39em .31em,155% 100%;background-position:0 0,0 0,0 0,50% 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent
+ }
+ .cosmos-lit .cosmos .star-letters,.cosmos:focus-visible .star-letters,.cosmos:hover .star-letters{--sky-b:var(--accent)}
+}
+.nova-flight{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:3;overflow:hidden}
+.cosmos-lit .stub svg{filter:drop-shadow(0 0 6px var(--warm))}
+.cosmos-lit .cosmos .ring-front,.cosmos-lit .cosmos .ring-back{stroke:var(--warm);opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .cosmos.circling .star-letters{animation:sky-glint 1.68s ease both}
+ .cosmos.circling .ring-front{animation:sky-line 1.68s ease both}
+ @keyframes sky-glint{50%{background-position:.12em -.06em,-.06em .1em,.06em -.02em,96% 0}}
+ @keyframes sky-line{38%{stroke:var(--warm)}}
+}
+@media(max-width:620px){
+ .cosmos .ring-front{stroke-width:2.8}
+ .cosmos .ring-back{stroke-width:2.25}
+ #name:lang(en) .cosmos .word-orbit{margin-top:.045em}
+}
+@media(forced-colors:active){.cosmos .star-letters{background:none;color:ButtonText}.cosmos svg,.nova-flight{display:none}}
+
 </style>
 <script id="research-data" type="application/json">{
   "version": 1,
@@ -1254,8 +1291,8 @@ footer #contact{justify-content:flex-end}
         "en": "School of Pharmaceutical Sciences · Pharmacy"
       },
       "advisor": {
-        "zh": "林映甫",
-        "en": "Yingfu Lin"
+        "zh": "林映甫教授",
+        "en": "Prof. Yingfu Lin"
       },
       "url": ""
     },
@@ -1277,8 +1314,8 @@ footer #contact{justify-content:flex-end}
         "en": "School of Chemistry, Chemical Engineering and Life Sciences · Pharmaceutical Engineering"
       },
       "advisor": {
-        "zh": "张方林",
-        "en": "Fanglin Zhang"
+        "zh": "张方林教授",
+        "en": "Prof. Fanglin Zhang"
       },
       "url": ""
     },
@@ -1629,6 +1666,186 @@ function icon(name){
  return '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(drawings[name]||drawings.link)+'</svg>'
 }
 
+// The word in the headline is still selectable text. All decoration is local.
+function createCosmos(home,allowed,tickets){
+ const ns='http://www.w3.org/2000/svg'
+ const tau=Math.PI*2
+ const clamp=t=>Math.min(1,Math.max(0,t))
+ const turn=t=>.5-.5*Math.cos(Math.PI*clamp(t))
+ let lap=0,journey=0,layer=null,word=null,rest=null
+ function svgNode(parent,kind,attrs){
+  const n=document.createElementNS(ns,kind)
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v)
+  parent.append(n)
+  return n
+ }
+ function clearTrip(){
+  if(journey)cancelAnimationFrame(journey)
+  journey=0
+  layer?.remove();layer=null
+  home.classList.remove('sending-stars')
+ }
+ function reset(){
+  clearTrip()
+  if(lap)cancelAnimationFrame(lap)
+  lap=0
+  rest?.()
+  home.classList.remove('cosmos-lit')
+  word?.classList.remove('circling')
+ }
+ function send(){
+  if(home.hidden||journey||!word)return
+  if(!allowed()){home.classList.toggle('cosmos-lit');return}
+  const rect=home.getBoundingClientRect(),box=word.getBoundingClientRect()
+  const w=rect.width,h=rect.height
+  const compact=innerWidth<=620
+  const startX=box.left-rect.left+.755*box.width
+  const startY=Math.max(10,box.top-rect.top+.06*box.height)
+  const crest=Math.max(10,startY-(compact?24:54))
+  const unit=Math.min(1,Math.max(.66,w/880))
+  layer=svgNode(home,'svg',{viewBox:'0 0 '+w+' '+h,'aria-hidden':'true',class:'nova-flight'})
+  home.classList.add('sending-stars')
+  layer.innerHTML=`<defs>
+   <radialGradient id="nova-gold" cx=".32" cy=".19" r=".87"><stop stop-color="#ffecae"/><stop offset=".5" stop-color="#ff9952"/><stop offset="1" stop-color="#ed4817"/></radialGradient>
+   <path id="nova-flare" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10Z"/>
+  </defs>`
+  const sparks=Array.from({length:15},(_,i)=>svgNode(layer,'use',{href:'#nova-flare',fill:i%3?'var(--accent)':'var(--warm)',opacity:0}))
+  const routes=tickets.map(({el,side,land})=>{
+   const left=side<0
+   const stamp=el.querySelector('.stub').getBoundingClientRect()
+   const x=stamp.left-rect.left+stamp.width*(left?.60:.5)
+   const y=stamp.top-rect.top+stamp.height*(left?.36:.5)
+   const edge=left?(compact?10:w*.075):w-(compact?9:w*.05)
+   const a=compact?(left?10:w-10):edge
+   const entry=stamp.top-rect.top-(compact?14:49)
+   // Separate arcs clear the copy and meet the real bounds of each ticket.
+   const curve=`M${startX} ${startY} C${startX+side*68*unit} ${crest-12} ${edge} ${crest-9} ${edge} ${startY+box.height*.76} S${a} ${entry} ${(a+x)*.5} ${entry} Q${x} ${entry} ${x} ${y}`
+   const color=left?'var(--accent)':'var(--warm)'
+   const trace=svgNode(layer,'path',{d:curve,stroke:color,'stroke-width':1.5,'stroke-dasharray':'2 7','stroke-linecap':'round',opacity:0,fill:'none'})
+   const size=trace.getTotalLength()
+   const tail=Array.from({length:11},(_,i)=>svgNode(layer,left?'rect':'circle',left?{x:-3,y:-3,width:6,height:6,rx:.8,fill:color,opacity:0}:{r:3,fill:color,opacity:0}))
+   const spark=svgNode(layer,'g',{opacity:0})
+   spark.innerHTML=left?
+    '<g stroke="#193da9" stroke-linejoin="round" stroke-width="1"><path d="M-11-6 0 0V12L-11 6Z" fill="#759bff"/><path d="M11-6 0 0V12L11 6Z" fill="#244cdd"/><path d="M-11-6 0-12 11-6 0 0Z" fill="#deeaff"/></g>':
+    '<circle r="10.5" fill="url(#nova-gold)"/><circle cx="-3" cy="-5" r="2.2" fill="#fff6df"/>'
+   const splash=Array.from({length:7},(_,i)=>svgNode(layer,'use',{href:'#nova-flare',opacity:0,fill:i%3===0?'var(--warm)':left?'#fff':'var(--accent)'}))
+   let arrived=false
+   return ms=>{
+    const t=clamp((ms-(left?80:180))/(left?1100:1380))
+    const end=clamp((ms-(left?1180:1560))/530)
+    const u=.28*t+.72*turn(t)
+    const pos=trace.getPointAtLength(size*u)
+    const alpha=clamp(t*15)*(1-clamp(end*3))
+    const scale=unit*(.6+Math.sin(t*Math.PI)*.56)*(1-clamp(end*3))
+    spark.setAttribute('transform',`translate(${pos.x} ${pos.y}) rotate(${side*360*t}) scale(${scale})`)
+    spark.setAttribute('opacity',alpha)
+    trace.setAttribute('opacity',.29*Math.sin(t*Math.PI))
+    trace.setAttribute('stroke-dasharray',size*u+' '+size)
+    for(const [j,node] of tail.entries()){
+     const d=size*u-(j+1)*9*unit
+     const p=trace.getPointAtLength(Math.max(0,d))
+     const fade=1-j/tail.length
+     node.setAttribute('opacity',d<0?0:.84*fade*(1-clamp(end*2.6)))
+     node.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${j*30}) scale(${unit*fade})`)
+    }
+    if(t>=1&&!arrived){arrived=true;land()}
+    if(arrived)splash.forEach((node,i)=>{
+     const angle=tau*i/7+.3,d=(12+52*(1-(1-end)**2))*unit
+     node.setAttribute('transform',`translate(${x+Math.cos(angle)*d} ${y+Math.sin(angle)*d}) scale(${(i%2?.48:.8)*unit})`)
+     node.setAttribute('opacity',Math.sin(Math.PI*end))
+    })
+   }
+  })
+  const start=performance.now()
+  function frame(now){
+   const ms=now-start
+   if(ms>2120||home.hidden||!allowed())return clearTrip()
+   const t=clamp(ms/750)
+   sparks.forEach((n,i)=>{
+    const a=tau*i/sparks.length,dist=(8+(i%3*19+43)*(1-(1-t)**3))*unit
+    n.setAttribute('opacity',Math.sin(Math.PI*t)*.97)
+    n.setAttribute('transform',`translate(${startX+Math.cos(a)*dist} ${startY+Math.sin(a)*dist}) rotate(${t*75}) scale(${(i%4===1?.74:.38)*unit})`)
+   })
+   routes.forEach(play=>play(ms))
+   journey=requestAnimationFrame(frame)
+  }
+  journey=requestAnimationFrame(frame)
+ }
+ function mount(title,lang){
+  reset()
+  rest=null;word=null
+  const find=lang==='zh'?/宇宙/:/\buniverse\b/i
+  const node=Array.from(title.childNodes).find(n=>n.nodeType===3&&find.test(n.data))
+  if(!node)return
+  const [text]=node.data.match(find),position=node.data.indexOf(text)
+  const mark=node.splitText(position)
+  mark.splitText(text.length)
+  word=document.createElement('button')
+  word.type='button'
+  word.className='cosmos'
+  word.setAttribute('aria-label',lang==='zh'?'宇宙，点亮两张门票':'Universe, light up both tickets')
+  mark.replaceWith(word)
+  const letters=document.createElement('span')
+  letters.className='star-letters'
+  letters.textContent=text
+  const cn=lang==='zh'
+  const W=cn?200:321,cx=W*(cn?.453:.5),cy=cn?50:43,rx=W*(cn?.559:.558),ry=cn?45:34,slope=cn?37:28
+  const pt=a=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)-slope*Math.cos(a)]
+  const layer=()=>svgNode(word,'svg',{class:'word-orbit',viewBox:'0 0 '+W+' 100',preserveAspectRatio:'none','aria-hidden':'true'})
+  const back=layer()
+  word.append(letters)
+  const front=layer()
+  const arc=(a,b)=>{
+   let d=''
+   for(let i=0;i<=64;i++){
+    const [x,y]=pt(a+(b-a)*i/64)
+    d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)
+   }
+   return d
+  }
+  svgNode(back,'path',{d:arc(Math.PI,2*Math.PI),class:'ring-back',fill:'none'})
+  svgNode(front,'path',{d:arc(0,Math.PI),class:'ring-front',fill:'none'})
+  const star=(x,y,s,c)=>svgNode(front,'path',{transform:`translate(${x} ${y}) scale(${s})`,fill:c,d:'M0-12Q1.5-1.5 11 0Q1.5 1.5 0 12Q-1.5 1.5-11 0Q-1.5-1.5 0-12Z'})
+  star(-4,cn?102:77,.84,'var(--accent)')
+  star(11,cn?113:86,.36,'var(--accent)')
+  star(W*.58,cn?-21:-14,.45,'var(--warm)')
+  const planet=svgNode(front,'g',{class:'sky-planet'})
+  planet.innerHTML='<circle r="12" fill="var(--warm)" opacity=".15"/><circle r="8.1" fill="var(--warm)"/><circle cx="-2.6" cy="-3.2" r="2.15" fill="#fff0cc"/>'
+  const trail=Array.from({length:9},(_,i)=>svgNode(back,'circle',{fill:'var(--warm)',r:2.45-i*.21,opacity:0}))
+  const start=-1.03
+  const draw=t=>{
+   const a=start+tau*t,[x,y]=pt(a)
+   const plane=Math.sin(a)>0?front:back
+   if(planet.parentNode!==plane)plane.append(planet)
+   planet.setAttribute('transform',`translate(${x} ${y})`)
+   trail.forEach((node,i)=>{
+    const [x,y]=pt(a-.109-i*.054)
+    node.setAttribute('cx',x);node.setAttribute('cy',y)
+    node.setAttribute('opacity',Math.min(1,t*14,(1-t)*9)*(.92-i*.094))
+   })
+  }
+  rest=()=>draw(0)
+  rest()
+  function revolve(){
+   if(lap||!allowed())return
+   const start=performance.now()
+   word.classList.add('circling')
+   function run(now){
+    const t=clamp((now-start)/1680)
+    if(t>=1||!allowed()||home.hidden){lap=0;word.classList.remove('circling');rest();return}
+    draw(.32*t+.68*turn(t))
+    lap=requestAnimationFrame(run)
+   }
+   lap=requestAnimationFrame(run)
+  }
+  word.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')revolve()})
+  word.addEventListener('focus',()=>{if(word.matches(':focus-visible'))revolve()})
+  word.addEventListener('click',()=>{revolve();send()})
+ }
+ window.addEventListener('resize',clearTrip)
+ return {mount,reset}
+}
+
 const passMotion=(()=>{
  const home=document.getElementById('home'),root=document.documentElement
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
@@ -1826,6 +2043,7 @@ const passMotion=(()=>{
   const spin=bits?null:mirroredSpin(art)
   const lift=spring(),x=spring(),y=spring()
   let tx=0,ty=0,frame=0,last=0,engaged=false,over=false,focus=false,press=false
+  let arrival=0
   function loop(now){
    if(!allowed()||home.hidden)return stop()
    const dt=Math.max(.001,Math.min(.064,(now-last)/1000))
@@ -1843,6 +2061,7 @@ const passMotion=(()=>{
   function clearPose(){for(const layer of [pose,art,shine])layer.style.removeProperty('transform')}
   function stop(){
    if(frame)cancelAnimationFrame(frame)
+   clearTimeout(arrival);arrival=0
    frame=tx=ty=0;over=focus=press=engaged=false
    x.reset();y.reset();lift.reset();spin?.reset();clearPose()
    el.classList.remove('engaged','shine')
@@ -1860,7 +2079,7 @@ const passMotion=(()=>{
   }
   function update(e){
    if(!allowed()||home.hidden)return
-   const next=over||focus||press
+   const next=over||focus||press||Boolean(arrival)
    if(next&&e){
     const rect=el.getBoundingClientRect()
     const axis=n=>Math.min(1,Math.max(-1,2*n-1))
@@ -1883,9 +2102,17 @@ const passMotion=(()=>{
   el.addEventListener('focus',()=>{focus=el.matches(':focus-visible');if(focus)update()})
   el.addEventListener('blur',()=>{focus=false;update()})
   el.addEventListener('animationend',e=>{if(e.animationName==='shine')el.classList.remove('shine')})
-  return {el,side,stop}
+  function land(){
+   if(!allowed()||home.hidden)return
+   clearTimeout(arrival)
+   arrival=setTimeout(()=>{arrival=0;update()},bits?640:1100)
+   if(engaged)accent()
+   update()
+  }
+  return {el,side,stop,land}
  }
  const tickets=Array.from(home.querySelectorAll('.ticket'),ticket)
+ const cosmos=createCosmos(home,allowed,tickets)
  function deal(initial){
   if(!allowed()||home.hidden)return
   if(initial){
@@ -1904,6 +2131,7 @@ const passMotion=(()=>{
   })
  }
  function reset(){
+  cosmos.reset()
   tickets.forEach(p=>p.stop())
   for(const anim of effects.values())anim.cancel()
   effects.clear()
@@ -2047,7 +2275,7 @@ const passMotion=(()=>{
   return set
  }
  const scene=createScene()
- return {visit,changeTheme,scene}
+ return {visit,changeTheme,scene,cosmos}
 })()
 
 // A toy regression problem. Only the 24 observed scores enter the model.
@@ -2425,6 +2653,7 @@ function renderHome(){
  const pieces=words.length<=13&&highlight.length<=50?words.map(t=>t.trim()?'<span class="piece">'+esc(t)+'</span>':esc(t)).join(''):esc(highlight)
  $('name').setAttribute('aria-label',headline)
  $('name').innerHTML=pos<0?esc(headline):esc(headline.slice(0,pos))+'<span class="ink">'+pieces+underline+'</span>'+esc(headline.slice(pos+highlight.length))
+ passMotion.cosmos.mount($('name'),lang)
  $('intro').textContent=val(profile.intro)
  for(const world of ['bits','atoms'])$(world+'-label').textContent=worldName(world)
  $('journal-title').textContent=pageName('journal')
