@@ -281,6 +281,7 @@ main:has(#home:not([hidden])){display:grid;align-content:center}
 .stub{display:grid;place-items:center;min-width:0;position:relative}
 .stub:before{content:"";position:absolute;inset:calc(var(--hole) * .63) auto calc(var(--hole) * .63) 0;width:1.6px;background:repeating-linear-gradient(0deg,currentColor 0 6px,transparent 6px 12px);opacity:.28}
 .stub svg{position:absolute;margin-right:2%;width:97%;height:88%;overflow:visible}
+.atoms .stub svg{margin-right:0;width:89%}
 .ticket.atoms:hover{color:var(--ink)}
 .ticket:focus-visible{border-radius:16px;outline-offset:8px}
 #trail{display:flex;align-items:center;padding-top:30px}
@@ -304,6 +305,10 @@ main:has(#home:not([hidden])){display:grid;align-content:center}
 .work h2 .ico,.paper h3 .ico{width:.82em;height:.82em}
 .zero{display:flex;align-items:center;justify-content:center;gap:clamp(30px,5vw,64px);padding:clamp(74px,10vh,123px) 0;color:var(--muted)}
 .zero svg{width:clamp(105px,12vw,158px);height:auto;color:var(--accent)}
+.handedness figure{margin:0;flex:none;text-align:center}
+.handedness svg{width:clamp(160px,18vw,218px)}
+.handedness figcaption{font-size:.86rem;font-weight:540;margin-top:.68rem;letter-spacing:.015em}
+.handedness p{text-wrap:balance;line-height:1.8}
 .zero strong{font-weight:580;font-size:clamp(1.2rem,2vw,1.66rem);color:var(--ink);display:block;text-wrap:balance}
 .zero p{margin-top:7px;font-size:1rem}
 .year{display:grid;grid-template-columns:145px 1fr;gap:0 32px;padding:26px 0;border-bottom:1px solid var(--line)}
@@ -414,7 +419,7 @@ main:has(#home:not([hidden])){display:grid;align-content:center}
 .orbit.track{stroke-width:1.15;stroke-dasharray:1.01 1.1}
 .orbit.tail{stroke-width:2;stroke-dasharray:.11 1.1}
 .orbit.spark{stroke-width:5.8;stroke:var(--warm);stroke-dasharray:.001 1.1}
-.glints{color:var(--accent)}
+.glints{color:white}
 .glints use{opacity:0}
 .ink .piece{display:inline-block;pointer-events:none}
 .ink svg{pointer-events:none}
@@ -1040,17 +1045,40 @@ footer #contact{justify-content:flex-end}
   </g>
   <g class="pixel-dust" fill="currentColor"><path d="M25 46h8v8h-8zM45 17h5v5h-5zM135 58h6v6h-6zM110 115h4v4h-4z" opacity=".7"></path><path d="M26 24h2v13h-2zM21 29h12v2H21zM132 33h4v4h-4z"></path></g>
  </symbol>
+ <linearGradient id="jh-glass" x1="0" x2="1" y1="0" y2="0">
+  <stop stop-color="#5189fc" stop-opacity=".65"/><stop offset=".32" stop-color="#a3ccff" stop-opacity=".55"/><stop offset=".52" stop-color="#fff"/><stop offset=".68" stop-color="#a3ccff" stop-opacity=".55"/><stop offset="1" stop-color="#5189fc" stop-opacity=".65"/>
+ </linearGradient>
+ <g id="jh-phenylethanol">
+  <g fill="none">
+   <path d="M60 13 63 31 39 44 41 70 59.1 78.7 60.6 98.7 44 110 25.9 101.3 24.4 81.3 41 70" stroke="#6584c8" stroke-width="5.6" stroke-linejoin="round"/>
+   <path d="M60 13 63 31 39 44 41 70 59.1 78.7 60.6 98.7 44 110 25.9 101.3 24.4 81.3 41 70" stroke="#d0e5ff" stroke-width="1.8" transform="translate(-.72 -.85)"/>
+   <circle cx="42.5" cy="90" r="9.5" stroke="var(--accent)" stroke-width="2" opacity=".73"/>
+  </g>
+  <path d="M39 44 11 28 20 18Z" fill="#2452c3"/>
+  <path d="M38 43 14 25 17 21Z" fill="#9ac7ff"/>
+  <path d="M29 46.7 30 49M25.2 47 27.2 51.7M21.4 47.4 24.4 54.3M17.6 47.8 21.6 56.9" stroke="var(--accent)" stroke-width="1.9" opacity=".9"/>
+  <circle cx="15.5" cy="23" r="10.2" fill="url(#jh-bl)"/>
+  <circle cx="39" cy="44" r="11.1" fill="url(#jh-bl)"/>
+  <circle cx="63" cy="31" r="9.6" fill="url(#jh-or)"/>
+  <circle cx="41" cy="70" r="7.7" fill="url(#jh-bl)"/>
+  <circle cx="59.1" cy="78.7" r="7.7" fill="url(#jh-bl)"/>
+  <circle cx="60.6" cy="98.7" r="7.7" fill="url(#jh-bl)"/>
+  <circle cx="44" cy="110" r="7.7" fill="url(#jh-bl)"/>
+  <circle cx="25.9" cy="101.3" r="7.7" fill="url(#jh-bl)"/>
+  <circle cx="24.4" cy="81.3" r="7.7" fill="url(#jh-bl)"/>
+  <circle cx="13" cy="55" r="6.8" fill="url(#jh-wh)" stroke="#93abdc" stroke-width=".8"/>
+  <circle cx="60" cy="13" r="6.3" fill="url(#jh-wh)" stroke="#93abdc" stroke-width=".8"/>
+ </g>
  <symbol id="jh-p" viewBox="0 0 168 142">
-  <g transform="rotate(-14 84 71)">
-   <g fill="none" stroke="#849ed6" stroke-width="8"><path d="M26 73 54 47 90 54 100 94 68 113 35 99 26 73M90 54 123 39 145 68 130 99 100 94M54 47 46 13M123 39 134 16M130 99 145 123"></path></g>
-   <g fill="none" stroke="#dbe9ff" stroke-width="2.4" transform="translate(0 -1.8)"><path d="M26 73 54 47 90 54 100 94 68 113 35 99 26 73M90 54 123 39 145 68 130 99 100 94M54 47 46 13M123 39 134 16M130 99 145 123"></path></g>
-   <g fill="url(#jh-bl)"><circle cx="54" cy="47" r="15"></circle><circle cx="90" cy="54" r="18"></circle><circle cx="100" cy="94" r="15"></circle><circle cx="26" cy="73" r="13"></circle><circle cx="68" cy="113" r="16"></circle><circle cx="123" cy="39" r="12"></circle><circle cx="130" cy="99" r="16"></circle></g>
-   <g fill="url(#jh-wh)"><circle cx="35" cy="99" r="11"></circle><circle cx="145" cy="68" r="12"></circle><circle cx="134" cy="16" r="8"></circle><circle cx="145" cy="123" r="10"></circle></g>
-   <circle fill="url(#jh-or)" cx="46" cy="13" r="13"></circle>
+  <path d="M84 6 Q95 70 84 134 Q73 70 84 6Z" fill="url(#jh-glass)" stroke="#6894f6" stroke-width=".75"/>
+  <path d="M84 9V131" fill="none" stroke="white" stroke-width="1.3"/>
+  <path d="M84 49Q85 61 94 62Q85 63 84 75Q83 63 74 62Q83 61 84 49Z" fill="var(--accent)"/>
+  <use href="#jh-phenylethanol"/>
+  <use href="#jh-phenylethanol" transform="translate(168 0) scale(-1 1)"/>
+  <g fill="var(--accent)" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-style="italic" font-size="19">
+   <text x="43" y="138">R</text><text x="125" y="138">S</text>
   </g>
  </symbol>
- 
- 
 </defs>
 </svg>
 
@@ -1099,12 +1127,15 @@ footer #contact{justify-content:flex-end}
      <span class="ticket-pose"><span class="pass"><span class="face">
       <span class="stock" aria-hidden="true"><span class="gloss"></span></span>
       <span class="stamp"><span class="word" lang="en">Atoms</span><strong id="atoms-label">和物理世界的交互</strong><svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27 26 6M7 6h19v19"/></svg></span>
-      <span class="stub"><svg viewBox="0 0 168 142" aria-hidden="true">
-       <path class="orbit track" d="M25 52 C-27 122 38 168 117 117 C179 77 167 4 78 21" pathLength="1"/>
-       <path class="orbit tail" d="M25 52 C-27 122 38 168 117 117 C179 77 167 4 78 21" pathLength="1"/>
-       <path class="orbit spark" d="M25 52 C-27 122 38 168 117 117 C179 77 167 4 78 21" pathLength="1"/>
+      <span class="stub"><svg id="chiral-pair" viewBox="0 0 168 142" role="img" aria-label="互为镜像的 (R)- 和 (S)-1-苯乙醇">
        <use href="#jh-p"/>
-       <g class="glints"><use href="#jh-star" x="45" y="10" width="13" height="13"/><use href="#jh-star" x="127" y="118" width="9" height="9"/></g>
+       <path class="orbit track" d="M84 8V132" pathLength="1"/>
+       <path class="orbit tail" d="M84 8V132" pathLength="1"/>
+       <path class="orbit spark" d="M84 8V132" pathLength="1"/>
+       <g class="glints">
+        <g transform="translate(28 32)"><use href="#jh-star" width="14" height="14"/></g>
+        <g transform="translate(140 32) scale(-1 1)"><use href="#jh-star" width="14" height="14"/></g>
+       </g>
       </svg></span>
      </span></span></span>
     </a>
@@ -1313,7 +1344,7 @@ const passMotion=(()=>{
     {opacity:peak,offset:.8},{strokeDashoffset:finish,opacity:0}
    ],1080,delay,'cubic-bezier(.28,.55,.41,.98)')
   }
-  el.querySelectorAll('.glints use').forEach((el,i)=>twinkle(el,delay+i*330,true))
+  el.querySelectorAll('.glints use').forEach(star=>twinkle(star,delay,true))
  }
  // Analytic critically damped spring. Distance and velocity are independent of frame rate.
  function spring(){
@@ -1496,7 +1527,9 @@ function theme(){
 const worldName=world=>world==='bits'?tr('和虚拟世界的交互','Virtual world'):tr('和物理世界的交互','Physical world')
 const pageName=k=>({home:tr('研究主页','Research Portfolio'),bits:worldName('bits'),atoms:worldName('atoms'),journal:tr('里程碑','Milestones'),cv:tr('个人简历','CV'),publications:tr('出版物','Publications')})[k]
 const back=()=>'<a class="text-link" href="#home">'+icon('home')+tr('回到主页','Home')+'</a>'
+const pairName=()=>tr('不对称催化示意图，左侧为 (R)-1-苯乙醇，右侧是它的镜像 (S)-1-苯乙醇','Asymmetric catalysis illustrated by a pair of mirror images, (R)-1-phenylethanol on the left and (S)-1-phenylethanol on the right')
 function renderHome(){
+ $('chiral-pair').setAttribute('aria-label',pairName())
  $('brand').textContent=val(profile.name)
  const headline=val(profile.vision),highlight=val(profile.highlight)
  const pos=highlight?headline.indexOf(highlight):-1
@@ -1584,8 +1617,14 @@ const workLinks=p=>[
 const linkLine=links=>links.map(([href,t])=>ext(href,t,'link')).join('')
 function zero(world){
  const atoms=world==='atoms',pub=world==='publications'
- const art=pub?'<svg viewBox="0 0 126 116" aria-hidden="true"><g fill="var(--light)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path transform="rotate(-13 64 58)" d="M29 12h67v89H29Z"/><g transform="rotate(8 66 64)"><path fill="var(--base)" d="M35 14h49l18 18v75H35Z"/><path d="M84 14v18h18M47 75h43M47 86h31M50 46l10-6 10 6v12l-10 6-10-6ZM70 46l9-5"/><circle cx="79" cy="41" r="4" fill="var(--warm)" stroke="none"/></g></g><use href="#jh-star" x="4" y="12" width="17" height="17"/></svg>':'<svg viewBox="0 0 168 142" aria-hidden="true"><use href="#jh-'+(atoms?'p':'v')+'"/></svg>'
- const title=pub?tr('论文与预印本','Papers & preprints'):atoms?tr('还在和现实世界做实验。','Still experimenting with reality.'):tr('正在搭下一块积木。','Placing the next building block.')
+ if(atoms){
+  const molecule=tr('1-苯乙醇','1-Phenylethanol')
+  const title=tr('分子也有「左右手」。','Molecules have handedness, too.')
+  const question=tr('怎样用不对称催化，让反应偏爱其中一种构型？','How can asymmetric catalysis favor one mirror image over the other?')
+  return '<div class="zero handedness"><figure><svg viewBox="0 0 168 142" role="img" aria-label="'+esc(pairName())+'"><use href="#jh-p"/></svg><figcaption>'+molecule+'</figcaption></figure><div><strong>'+title+'</strong><p>'+question+'</p></div></div>'
+ }
+ const art=pub?'<svg viewBox="0 0 126 116" aria-hidden="true"><g fill="var(--light)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path transform="rotate(-13 64 58)" d="M29 12h67v89H29Z"/><g transform="rotate(8 66 64)"><path fill="var(--base)" d="M35 14h49l18 18v75H35Z"/><path d="M84 14v18h18M47 75h43M47 86h31M50 46l10-6 10 6v12l-10 6-10-6ZM70 46l9-5"/><circle cx="79" cy="41" r="4" fill="var(--warm)" stroke="none"/></g></g><use href="#jh-star" x="4" y="12" width="17" height="17"/></svg>':'<svg viewBox="0 0 168 142" aria-hidden="true"><use href="#jh-v"/></svg>'
+ const title=pub?tr('论文与预印本','Papers & preprints'):tr('正在搭下一块积木。','Placing the next building block.')
  const hint=pub?tr('有新的出版物时，会按年份列在这里。','New publications will appear here by year.'):tr('作品整理好后，会放在这里。','New work will appear here as it’s ready.')
  return '<div class="zero">'+art+'<div><strong>'+title+'</strong><p>'+hint+'</p></div></div>'
 }
