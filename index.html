@@ -305,10 +305,41 @@ main:has(#home:not([hidden])){display:grid;align-content:center}
 .work h2 .ico,.paper h3 .ico{width:.82em;height:.82em}
 .zero{display:flex;align-items:center;justify-content:center;gap:clamp(30px,5vw,64px);padding:clamp(74px,10vh,123px) 0;color:var(--muted)}
 .zero svg{width:clamp(105px,12vw,158px);height:auto;color:var(--accent)}
-.handedness figure{margin:0;flex:none;text-align:center}
-.handedness svg{width:clamp(160px,18vw,218px)}
-.handedness figcaption{font-size:.86rem;font-weight:540;margin-top:.68rem;letter-spacing:.015em}
-.handedness p{text-wrap:balance;line-height:1.8}
+.handedness{display:grid;grid-template-columns:41% minmax(0,1fr);grid-template-areas:"model headline" "model controls";grid-template-rows:1.44fr 1fr;column-gap:clamp(30px,5vw,84px);row-gap:30px;padding:clamp(44px,7svh,90px) 0 18px;align-items:center}
+#projects:has(.handedness:not([hidden])){padding-bottom:clamp(30px,5.4svh,65px)}
+.handedness:not([hidden])+#works:not(:empty){border-top:1px solid var(--edge);margin-top:35px}
+.handedness figure{grid-area:model;justify-self:center;width:min(100%,40svh,395px);min-width:min(275px,100%);text-align:center}
+#spin-control{cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:18px}
+#spin-control:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+#spin-control.grabbing{cursor:grabbing}
+#atom-model{width:100%;height:auto;--rs-size:14px;pointer-events:none}
+.handedness figcaption{font-size:1rem;color:var(--ink);font-weight:600;margin-top:15px;line-height:1.35}
+.formula{display:inline-block;margin-left:.83em;padding-left:.83em;border-left:1px solid var(--edge);color:var(--muted);font-size:.94em;font-weight:500;letter-spacing:.02em}
+.formula sub{line-height:0;font-size:.7em}
+.handedness hgroup{grid-area:headline;align-self:end;margin:0}
+#big-question{font:780 clamp(1.68rem,3.5vw,3.45rem)/1.38 var(--sans);letter-spacing:-.042em;text-wrap:balance}
+#big-question:lang(en){font:520 clamp(2rem,3.8vw,3.65rem)/1.22 var(--serif);letter-spacing:-.04em}
+#big-question .ink{position:relative;display:inline-block;white-space:nowrap;color:var(--accent)}
+#big-question .ink svg{bottom:-.02em}
+#big-question:lang(en) .ink svg{bottom:.105em;height:.137em}
+#other-question{color:var(--muted);margin:19px 0 0;font-size:clamp(1.04rem,1.65vw,1.46rem);text-wrap:balance}
+#other-question:lang(en){font:italic 400 clamp(1.15rem,2vw,1.86rem)/1.35 Georgia,serif;letter-spacing:-.03em}
+.spin-tools{grid-area:controls;align-self:start;display:flex;gap:18px;align-items:center}
+#spin-toggle{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;min-height:40px;font-size:.92rem;border-radius:25px;background:var(--light);color:var(--accent);font-weight:600}
+#spin-toggle svg{width:16px;height:16px}
+#spin-toggle:not(.paused) .play,#spin-toggle.paused .pause{display:none}
+#spin-toggle:hover{background:var(--accent);color:var(--base)}
+#spin-hint{font-size:.89rem;color:var(--muted)}
+@media(max-width:735px){
+ .handedness{grid-template-areas:"headline" "model" "controls";grid-template-columns:100%;grid-template-rows:auto auto auto;gap:clamp(19px,3svh,32px);text-align:center;padding:clamp(29px,5svh,55px) 0 0}
+ .handedness figure{width:min(76%,31svh,310px);min-width:min(195px,100%)}
+ .handedness figcaption{font-size:.92rem;margin-top:10px}
+ #big-question{font-size:clamp(1.64rem,7.65vw,2.45rem)}
+ #big-question:lang(en){font-size:clamp(1.69rem,7.7vw,2.6rem)}
+ #other-question,#other-question:lang(en){margin-top:12px;font-size:clamp(1rem,4.6vw,1.23rem)}
+ .spin-tools{justify-content:center;gap:14px}
+ #spin-toggle{min-height:42px}
+}
 .zero strong{font-weight:580;font-size:clamp(1.2rem,2vw,1.66rem);color:var(--ink);display:block;text-wrap:balance}
 .zero p{margin-top:7px;font-size:1rem}
 .year{display:grid;grid-template-columns:145px 1fr;gap:0 32px;padding:26px 0;border-bottom:1px solid var(--line)}
@@ -1054,34 +1085,45 @@ footer #contact{justify-content:flex-end}
  <linearGradient id="jh-glass" x1="0" x2="1" y1="0" y2="0">
   <stop stop-color="#5189fc" stop-opacity=".65"/><stop offset=".32" stop-color="#a3ccff" stop-opacity=".55"/><stop offset=".52" stop-color="#fff"/><stop offset=".68" stop-color="#a3ccff" stop-opacity=".55"/><stop offset="1" stop-color="#5189fc" stop-opacity=".65"/>
  </linearGradient>
- <g id="jh-phenylethanol" style="display:var(--rest-pose,inline)">
-  <g fill="none">
-   <path d="M60 13 63 31 39 44 41 70 59.1 78.7 60.6 98.7 44 110 25.9 101.3 24.4 81.3 41 70" stroke="#6584c8" stroke-width="5.6" stroke-linejoin="round"/>
-   <path d="M60 13 63 31 39 44 41 70 59.1 78.7 60.6 98.7 44 110 25.9 101.3 24.4 81.3 41 70" stroke="#d0e5ff" stroke-width="1.8" transform="translate(-.72 -.85)"/>
-   <circle cx="42.5" cy="90" r="9.5" stroke="var(--accent)" stroke-width="2" opacity=".73"/>
+ <radialGradient id="jh-teal" cx=".28" cy=".18" r=".86"><stop stop-color="#dafff7"/><stop offset=".32" stop-color="#4cdbc4"/><stop offset=".75" stop-color="#008e91"/><stop offset="1" stop-color="#0e547b"/></radialGradient>
+ <g id="jh-thalidomide" style="display:var(--rest-pose,inline)">
+  <g fill="none" stroke-linejoin="round">
+   <path d="M12.47 25.16 23.84 28.99 35.1 19.09 49.31 23.88 52.26 38.59 41 48.5 26.79 43.7 23.84 28.99M43.95 63.21 33.78 74.24 41.14 87.31 36.34 101.52 46.25 112.78 60.95 109.83 65.75 95.62 55.84 84.36 41.14 87.31M55.84 84.36 57.59 69.47 43.95 63.21" stroke="#6584c8" stroke-width="4.1"/>
+   <path d="M12.47 25.16 23.84 28.99 35.1 19.09 49.31 23.88 52.26 38.59 41 48.5 26.79 43.7 23.84 28.99M43.95 63.21 33.78 74.24 41.14 87.31 36.34 101.52 46.25 112.78 60.95 109.83 65.75 95.62 55.84 84.36 41.14 87.31M55.84 84.36 57.59 69.47 43.95 63.21" stroke="#d0e5ff" stroke-width="1.2" transform="translate(-.5 -.6)"/>
+   <path d="M33.34 19.44L30.78 6.69M36.86 18.74L34.30 5.99M27.98 45.05L17.84 53.97M25.60 42.35L15.46 51.27M33.57 76.03L20.15 74.47M33.99 72.45L20.57 70.89M56.71 67.90L68.49 61.28M58.47 71.04L70.25 64.42" stroke="#6584c8" stroke-width="1.9"/>
+   <circle cx="51.05" cy="98.57" r="7.3" stroke="var(--accent)" stroke-width="1.6" opacity=".73"/>
   </g>
-  <path d="M39 44 11 28 20 18Z" fill="#2452c3"/>
-  <path d="M38 43 14 25 17 21Z" fill="#9ac7ff"/>
-  <path d="M29 46.7 30 49M25.2 47 27.2 51.7M21.4 47.4 24.4 54.3M17.6 47.8 21.6 56.9" stroke="var(--accent)" stroke-width="1.9" opacity=".9"/>
-  <circle cx="15.5" cy="23" data-z="21" r="10.2" fill="url(#jh-bl)"/>
-  <circle cx="39" cy="44" r="11.1" fill="url(#jh-bl)"/>
-  <circle cx="63" cy="31" r="9.6" fill="url(#jh-or)"/>
-  <circle cx="41" cy="70" r="7.7" fill="url(#jh-bl)"/>
-  <circle cx="59.1" cy="78.7" r="7.7" fill="url(#jh-bl)"/>
-  <circle cx="60.6" cy="98.7" r="7.7" fill="url(#jh-bl)"/>
-  <circle cx="44" cy="110" r="7.7" fill="url(#jh-bl)"/>
-  <circle cx="25.9" cy="101.3" r="7.7" fill="url(#jh-bl)"/>
-  <circle cx="24.4" cy="81.3" r="7.7" fill="url(#jh-bl)"/>
-  <circle cx="13" cy="55" data-z="-18" r="6.8" fill="url(#jh-wh)" stroke="#93abdc" stroke-width=".8"/>
-  <circle cx="60" cy="13" r="6.3" fill="url(#jh-wh)" stroke="#93abdc" stroke-width=".8"/>
+  <path d="M41 48.5L39.5 64 48.4 62.4Z" fill="#2452c3"/><path d="M41 48.5L41.7 64 45.1 63Z" fill="#9ac7ff"/>
+  <path d="M46 49.6l-1 2.6M48.7 50l-1.5 3.8M51.4 50.4l-2.1 5.1" stroke="var(--accent)" stroke-width="1.4"/>
+  <circle cx="32.54" cy="6.34" r="5.85" data-index="0" data-pose="33.952 6.5 2.032" fill="url(#jh-or)"/>
+  <circle cx="35.1" cy="19.09" r="5.45" data-index="1" data-pose="35.813 19.343 -0.563" fill="url(#jh-bl)"/>
+  <circle cx="23.84" cy="28.99" r="5.8" data-index="2" data-pose="28.493 29.789 6.942" fill="url(#jh-teal)"/>
+  <circle cx="26.79" cy="43.7" r="5.45" data-index="3" data-pose="28.988 44.499 4.999" fill="url(#jh-bl)"/>
+  <circle cx="16.65" cy="52.62" r="5.85" data-index="4" data-pose="21.334 52.481 12.316" fill="url(#jh-or)"/>
+  <circle cx="41" cy="48.5" r="6.8" data-index="5" data-pose="38.681 49.821 -7.269" fill="url(#jh-bl)"/>
+  <circle cx="43.95" cy="63.21" r="5.8" data-index="6" data-pose="42.969 64.623 -4.37" fill="url(#jh-teal)"/>
+  <circle cx="33.78" cy="74.24" r="5.45" data-index="7" data-pose="36.758 76.251 -11.005" fill="url(#jh-bl)"/>
+  <circle cx="20.36" cy="72.68" r="5.85" data-index="8" data-pose="27.858 76.457 -20.631" fill="url(#jh-or)"/>
+  <circle cx="41.14" cy="87.31" r="5.45" data-index="9" data-pose="43.06 89.106 -4.432" fill="url(#jh-bl)"/>
+  <circle cx="36.34" cy="101.52" r="5.45" data-index="10" data-pose="40.696 103.538 -7.224" fill="url(#jh-bl)"/>
+  <circle cx="46.25" cy="112.78" r="5.45" data-index="11" data-pose="48.467 113.5 1.007" fill="url(#jh-bl)"/>
+  <circle cx="60.95" cy="109.83" r="5.45" data-index="12" data-pose="58.258 108.855 11.681" fill="url(#jh-bl)"/>
+  <circle cx="65.75" cy="95.62" r="5.45" data-index="13" data-pose="60.449 94.168 14.307" fill="url(#jh-bl)"/>
+  <circle cx="55.84" cy="84.36" r="5.45" data-index="14" data-pose="52.666 84.553 6.021" fill="url(#jh-bl)"/>
+  <circle cx="57.59" cy="69.47" r="5.45" data-index="15" data-pose="52.447 68.798 6.136" fill="url(#jh-bl)"/>
+  <circle cx="69.37" cy="62.85" r="5.85" data-index="16" data-pose="59.47 61.378 14.35" fill="url(#jh-or)"/>
+  <circle cx="52.26" cy="38.59" r="5.45" data-index="17" data-pose="51.299 39.516 -9.608" fill="url(#jh-bl)"/>
+  <circle cx="49.31" cy="23.88" r="5.45" data-index="18" data-pose="45.532 24.46 -12.596" fill="url(#jh-bl)"/>
+  <circle cx="12.47" cy="25.16" r="4.35" data-index="19" data-pose="21.913 26.249 14.88" fill="url(#jh-wh)" stroke="#93abdc" stroke-width=".6"/>
+  <circle cx="53.59" cy="54.02" r="4.35" data-index="20" data-pose="31.897 49.801 -16.973" fill="url(#jh-wh)" stroke="#93abdc" stroke-width=".6"/>
  </g>
  <symbol id="jh-p" viewBox="0 0 168 142">
   <path d="M84 6 Q95 70 84 134 Q73 70 84 6Z" fill="url(#jh-glass)" stroke="#6894f6" stroke-width=".75"/>
   <path d="M84 9V131" fill="none" stroke="white" stroke-width="1.3"/>
   <path d="M84 57Q85 69 94 70Q85 71 84 83Q83 71 74 70Q83 69 84 57Z" fill="var(--accent)"/>
-  <use href="#jh-phenylethanol"/>
-  <use href="#jh-phenylethanol" transform="translate(168 0) scale(-1 1)"/>
-  <g fill="var(--accent)" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-style="italic" font-size="19">
+  <use href="#jh-thalidomide"/>
+  <use href="#jh-thalidomide" transform="translate(168 0) scale(-1 1)"/>
+  <g fill="var(--accent)" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-style="italic" style="font-size:var(--rs-size,19px)">
    <text x="43" y="138">R</text><text x="125" y="138">S</text>
   </g>
  </symbol>
@@ -1133,14 +1175,14 @@ footer #contact{justify-content:flex-end}
      <span class="ticket-pose"><span class="pass"><span class="face">
       <span class="stock" aria-hidden="true"><span class="gloss"></span></span>
       <span class="stamp"><span class="word" lang="en">Atoms</span><strong id="atoms-label">和物理世界的交互</strong><svg class="turn" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27 26 6M7 6h19v19"/></svg></span>
-      <span class="stub"><svg id="chiral-pair" viewBox="0 0 168 142" role="img" aria-label="互为镜像的 (R)- 和 (S)-1-苯乙醇">
+      <span class="stub"><svg id="chiral-pair" viewBox="0 0 168 142" role="img" aria-label="互为镜像的 (R)- 和 (S)-沙利度胺">
        <use href="#jh-p"/>
        <path class="orbit track" d="M84 8V132" pathLength="1"/>
        <path class="orbit tail" d="M84 8V132" pathLength="1"/>
        <path class="orbit spark" d="M84 8V132" pathLength="1"/>
        <g class="glints">
-        <g transform="translate(28 32)"><use href="#jh-star" width="14" height="14"/></g>
-        <g transform="translate(140 32) scale(-1 1)"><use href="#jh-star" width="14" height="14"/></g>
+        <g transform="translate(33.5 41)"><use href="#jh-star" width="10" height="10"/></g>
+        <g transform="translate(134.5 41) scale(-1 1)"><use href="#jh-star" width="10" height="10"/></g>
        </g>
       </svg></span>
      </span></span></span>
@@ -1155,6 +1197,24 @@ footer #contact{justify-content:flex-end}
   </section>
   <section class="catalog" id="projects" hidden aria-labelledby="projects-title">
    <div class="chapter"><h1 id="projects-title"></h1><div id="other-world"></div></div>
+   <section class="handedness" id="chiral-scene" hidden aria-labelledby="big-question">
+    <hgroup>
+     <h2 id="big-question"></h2>
+     <p id="other-question"></p>
+    </hgroup>
+    <figure>
+     <div id="spin-control" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-describedby="spin-hint">
+      <svg id="atom-model" viewBox="0 0 168 142" aria-hidden="true"><use href="#jh-p"/></svg>
+     </div>
+     <figcaption><span id="molecule-name"></span><span class="formula">C<sub>13</sub>H<sub>10</sub>N<sub>2</sub>O<sub>4</sub></span></figcaption>
+    </figure>
+    <div class="spin-tools">
+     <button id="spin-toggle" type="button" aria-controls="atom-model">
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/><path class="play" d="M5 2.5 17 10 5 17.5Z"/></svg><span></span>
+     </button>
+     <span id="spin-hint"></span>
+    </div>
+   </section>
    <div id="works"></div>
   </section>
   <section class="catalog" id="publications" hidden aria-labelledby="pub-title">
@@ -1370,9 +1430,9 @@ const passMotion=(()=>{
    }
   }
  }
-  // Rotate the R model once per frame. Its reflected SVG instance is the S model.
- function mirroredSpin(svg){
-  const source=document.getElementById('jh-phenylethanol')
+  // Both views use the same 3-D R conformer. A reflected instance gives S at every angle.
+ function mirroredSpin(svg,modelId='jh-spin-r'){
+  const source=document.getElementById('jh-thalidomide')
   const add=(parent,tag,attrs)=>{
    const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
    for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v)
@@ -1381,41 +1441,62 @@ const passMotion=(()=>{
   }
   const pair=add(svg,'g',{display:'none','aria-hidden':'true'})
   svg.insertBefore(pair,svg.querySelector('.orbit'))
-  const model=add(pair,'g',{id:'jh-spin-r',fill:'none'})
-  add(pair,'use',{href:'#jh-spin-r',transform:'translate(168 0) scale(-1 1)'})
-  const rods=add(model,'path',{stroke:'#6584c8','stroke-width':5.6,'stroke-linejoin':'round'})
-  const sheen=add(model,'path',{stroke:'#d0e5ff','stroke-width':1.8,transform:'translate(-.72 -.85)'})
-  const ring=source.querySelector('g circle').cloneNode()
-  model.appendChild(ring)
+  const model=add(pair,'g',{id:modelId,fill:'none','stroke-linejoin':'round'})
+  add(pair,'use',{href:'#'+modelId,transform:'translate(168 0) scale(-1 1)'})
+  const rods=add(model,'path',{stroke:'#6584c8','stroke-width':4.1})
+  const sheen=add(model,'path',{stroke:'#d0e5ff','stroke-width':1.2,transform:'translate(-.5 -.6)'})
+  const carbonyls=add(model,'path',{stroke:'#6584c8','stroke-width':1.9})
+  const ring=add(model,'circle',{cx:0,cy:0,r:7.3,stroke:'var(--accent)','stroke-width':1.6})
   const spheres=add(model,'g',{})
   const atoms=Array.from(source.querySelectorAll(':scope > circle'),node=>{
    const ball=node.cloneNode()
    spheres.appendChild(ball)
-   return {ball,x:node.cx.baseVal.value-39,y:node.cy.baseVal.value-44,z:Number(node.dataset.z||0),r:node.r.baseVal.value}
+   const [x,y,z]=node.dataset.pose.split(' ').map(Number)
+   return {ball,x:x-41,y:y-60,z,r:node.r.baseVal.value,flatX:node.cx.baseVal.value,flatY:node.cy.baseVal.value}
   })
+  const glints=svg.querySelectorAll('.glints g')
   const depth=atoms.slice(),round=n=>Math.round(n*1000)/1000
-  // The slightly tilted axis passes through the stereocenter. Positive z faces the viewer.
-  const a=Math.cos(.275),b=Math.sin(.275)
-  function draw(angle){
-   const c=Math.cos(angle),s=Math.sin(angle)
+  const bonds=[[19,2,1,18,17,5,3,2],[5,20],[5,6,7,9,10,11,12,13,14,9],[14,15,6]]
+  const doubleBonds=[[1,0],[3,4],[7,8],[15,16]]
+  const xy=i=>atoms[i].u+' '+atoms[i].v
+  function draw(angle,mix=1){
+   if(!active){
+    active=true
+    svg.style.setProperty('--rest-pose','none')
+    pair.removeAttribute('display')
+   }
+   const c=Math.cos(angle),s=Math.sin(angle),a=Math.cos(.082*s),b=Math.sin(.082*s)
    for(const atom of atoms){
-    const {x,y,z,r,ball}=atom
-    const axis=a*y-b*z,out=b*y+a*z,q=out*c-x*s
-    atom.u=round(39+x*c+out*s)
-    atom.v=round(44+a*axis+b*q)
-    atom.depth=a*q-b*axis
+    const {x,y,z,r,ball,flatX,flatY}=atom
+    const q=z*c-x*s
+    atom.u=round(flatX+(41+x*c+z*s-flatX)*mix)
+    atom.v=round(flatY+(60+a*y+b*q-flatY)*mix)
+    atom.depth=a*q-b*y
     ball.setAttribute('cx',atom.u)
     ball.setAttribute('cy',atom.v)
-    ball.setAttribute('r',round(r*(1+(atom.depth-z)/245)))
+    ball.setAttribute('r',round(r*(1+atom.depth*mix/205)))
    }
-   const xy=i=>atoms[i].u+' '+atoms[i].v
-   const line='M'+[10,2,1,3,4,5,6,7,8,3].map(xy).join(' ')+'M'+[0,1,9].map(xy).join(' ')
+   const line=bonds.map(ids=>'M'+ids.map(xy).join(' ')).join('')
    rods.setAttribute('d',line)
    sheen.setAttribute('d',line)
-   // Project the aromatic circle in the same plane as the six carbon atoms.
-   const t=b*s,h=a*a+b*b*c
-   ring.setAttribute('transform','matrix('+[c,-t,t,h,39*(1-c)-44*t,44*(1-h)+39*t].join(' ')+')')
-   ring.setAttribute('opacity',Math.min(.73,Math.abs(c*a*a+b*b)*2.4))
+   let rails=''
+   for(const [i,j] of doubleBonds){
+    const p=atoms[i],q=atoms[j],dx=q.u-p.u,dy=q.v-p.v
+    const k=1.8/Math.max(6,Math.hypot(dx,dy))
+    for(const t of [-k,k])rails+='M'+round(p.u-dy*t)+' '+round(p.v+dx*t)+'L'+round(q.u-dy*t)+' '+round(q.v+dx*t)
+   }
+   carbonyls.setAttribute('d',rails)
+   // The aromatic circle shares the projected basis of its six carbon atoms.
+   const xx=(atoms[13].u-atoms[10].u)/30,yx=(atoms[13].v-atoms[10].v)/30
+   const xy2=(atoms[11].u-atoms[9].u)/25.98,yy=(atoms[11].v-atoms[9].v)/25.98
+   const cx=(atoms[13].u+atoms[10].u)/2,cy=(atoms[13].v+atoms[10].v)/2
+   ring.setAttribute('transform','matrix('+[xx,yx,xy2,yy,cx,cy].map(round).join(' ')+')')
+   ring.setAttribute('opacity',Math.min(.73,Math.abs(xx*yy-xy2*yx)*2.4))
+   if(glints.length){
+    const u=round(atoms[5].u-7.5),v=round(atoms[5].v-7.5)
+    glints[0].setAttribute('transform','translate('+u+' '+v+')')
+    glints[1].setAttribute('transform','translate('+(168-u)+' '+v+') scale(-1 1)')
+   }
    depth.sort((p,q)=>p.depth-q.depth)
    let next=spheres.firstElementChild
    for(const {ball} of depth){
@@ -1424,20 +1505,20 @@ const passMotion=(()=>{
    }
   }
   const tau=2*Math.PI,rate=tau/4.5
-  let angle=0,speed=0,active=false,release=null
+  let angle=0,speed=0,lift=0,active=false,release=null
   function reset(){
    if(!active)return
    svg.style.removeProperty('--rest-pose')
    pair.setAttribute('display','none')
-   angle=speed=0;release=null;active=false
+   angle=speed=lift=0;release=null;active=false
+   if(glints.length){
+    glints[0].setAttribute('transform','translate(33.5 41)')
+    glints[1].setAttribute('transform','translate(134.5 41) scale(-1 1)')
+   }
   }
   function tick(hold,dt){
    if(hold){
-    if(!active){
-     active=true
-     svg.style.setProperty('--rest-pose','none')
-     pair.removeAttribute('display')
-    }
+    lift=Math.min(1,lift+dt/.36)
     release=null
     const diff=speed-rate,k=Math.exp(-11*dt)
     angle=(angle+rate*dt+diff*(1-k)/11)%tau
@@ -1447,17 +1528,18 @@ const passMotion=(()=>{
     // Pick the nearer rest pose, taking momentum into account. Keep velocity continuous.
     if(!release){
      const delta=tau*Math.round((angle+.1*speed)/tau)-angle
-     release={from:angle,delta,v:speed,d:.33+Math.abs(delta)/4.4,time:0}
+     release={from:angle,delta,v:speed,lift,d:.33+Math.abs(delta)/4.4,time:0}
     }
     const {from,delta,v,d}=release,u=(release.time+=dt)/d
     if(u>=1){reset();return false}
+    lift=release.lift*Math.min(1,(1-u)*d/.32)
     angle=from+delta*u*u*(3-2*u)+v*d*u*(1-u)*(1-u)
     speed=6*delta*u*(1-u)/d+v*(1-u)*(1-3*u)
    }
-   draw(angle)
+   draw(angle,lift*lift*(3-2*lift))
    return true
   }
-  return {tick,reset}
+  return {tick,reset,draw}
  }
 
  function ticket(el){
@@ -1587,7 +1669,107 @@ const passMotion=(()=>{
  document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()})
  window.addEventListener('blur',()=>tickets.forEach(p=>p.stop()))
  reduce.addEventListener?.('change',()=>{if(reduce.matches){trip?.skipTransition();reset()}})
- return {visit,changeTheme}
+ // The full-size viewer stays mounted when the visitor switches languages.
+ function createScene(){
+  const panel=document.getElementById('chiral-scene'),pad=document.getElementById('spin-control')
+  const spinner=mirroredSpin(document.getElementById('atom-model'),'jh-view-r')
+  const toggle=document.getElementById('spin-toggle'),caption=toggle.querySelector('span')
+  const tau=2*Math.PI
+  let active=false,visible=true,paused=reduce.matches,zh=true,angle=0,frame=0,last=0,drag=null
+  function paint(){
+   angle=((angle%tau)+tau)%tau
+   spinner.draw(angle)
+   const degrees=String(Math.round(angle*360/tau))
+   if(pad.getAttribute('aria-valuenow')!==degrees)pad.setAttribute('aria-valuenow',degrees)
+  }
+  function loop(now){
+   angle+=Math.min(60,now-last)*tau/13500
+   last=now
+   paint()
+   frame=requestAnimationFrame(loop)
+  }
+  function sync(){
+   toggle.classList.toggle('paused',paused)
+   caption.textContent=paused?(zh?'开始旋转':'Play'):(zh?'暂停旋转':'Pause')
+   if(!active||!visible||paused||document.hidden){
+    if(frame)cancelAnimationFrame(frame)
+    frame=0
+   }else if(!frame){
+    last=performance.now()
+    frame=requestAnimationFrame(loop)
+   }
+  }
+  function set(open,chinese){
+   zh=chinese
+   if(open!==active){
+    active=open
+    panel.hidden=!open
+    paused=reduce.matches
+    drag=null
+    angle=0
+    pad.setAttribute('aria-valuenow','0')
+    if(open&&!paused)paint()
+    else spinner.reset()
+   }
+   sync()
+  }
+  // A quick drag can suppress the next synthesized click on touch screens.
+  let touch=null,lastTap=-Infinity
+  function togglePlayback(){paused=!paused;sync()}
+  toggle.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='touch'&&e.isPrimary)touch={id:e.pointerId,x:e.clientX,y:e.clientY}
+  })
+  toggle.addEventListener('pointercancel',()=>{touch=null})
+  toggle.addEventListener('pointerup',e=>{
+   if(!touch||touch.id!==e.pointerId)return
+   const tap=Math.hypot(e.clientX-touch.x,e.clientY-touch.y)<12
+   touch=null
+   if(tap){lastTap=performance.now();togglePlayback()}
+  })
+  toggle.addEventListener('click',e=>{
+   if(e.detail&&performance.now()-lastTap<560)return
+   togglePlayback()
+  })
+  pad.addEventListener('pointerdown',e=>{
+   if(e.button!==0||!e.isPrimary)return
+   const r=pad.getBoundingClientRect()
+   drag={id:e.pointerId,x:e.clientX,angle,paused,scale:(e.clientX<r.left+r.width/2?1:-1)*tau/r.width}
+   pad.setPointerCapture(e.pointerId)
+   pad.classList.add('grabbing')
+   paused=true
+   sync()
+  })
+  pad.addEventListener('pointermove',e=>{
+   if(!drag||e.pointerId!==drag.id)return
+   angle=drag.angle+(e.clientX-drag.x)*drag.scale
+   paint()
+  })
+  pad.addEventListener('pointercancel',e=>{
+   if(drag?.id===e.pointerId){paused=drag.paused;sync()}
+  })
+  pad.addEventListener('lostpointercapture',()=>{drag=null;pad.classList.remove('grabbing')})
+  pad.addEventListener('keydown',e=>{
+   if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle.click();return}
+   const by={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageUp:3,PageDown:-3}
+   if(!Object.hasOwn(by,e.key)&&e.key!=='Home'&&e.key!=='End')return
+   e.preventDefault()
+   paused=true
+   angle=e.key==='Home'?0:e.key==='End'?tau-.0001:angle+by[e.key]*tau/24
+   paint()
+   sync()
+  })
+  document.addEventListener('visibilitychange',sync)
+  reduce.addEventListener?.('change',()=>{
+   if(reduce.matches){paused=true;sync()}
+  })
+  if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{visible=entries[entries.length-1].isIntersecting;sync()})
+   observer.observe(pad)
+  }
+  return set
+ }
+ const scene=createScene()
+ return {visit,changeTheme,scene}
 })()
 
 const data=JSON.parse(document.getElementById('research-data').textContent),profile=data.profile
@@ -1628,7 +1810,7 @@ function theme(){
 const worldName=world=>world==='bits'?tr('和虚拟世界的交互','Virtual world'):tr('和物理世界的交互','Physical world')
 const pageName=k=>({home:tr('研究主页','Research Portfolio'),bits:worldName('bits'),atoms:worldName('atoms'),journal:tr('里程碑','Milestones'),cv:tr('个人简历','CV'),publications:tr('出版物','Publications')})[k]
 const back=()=>'<a class="text-link" href="#home">'+icon('home')+tr('回到主页','Home')+'</a>'
-const pairName=()=>tr('不对称催化示意图，左侧为 (R)-1-苯乙醇，右侧是它的镜像 (S)-1-苯乙醇','Asymmetric catalysis illustrated by a pair of mirror images, (R)-1-phenylethanol on the left and (S)-1-phenylethanol on the right')
+const pairName=()=>tr('沙利度胺的两个对映体，左侧为 R 构型，右侧为 S 构型','Thalidomide mirror images, R on the left and S on the right')
 let siteVisits=null
 function renderVisits(){
  if(siteVisits===null)return
@@ -1752,17 +1934,22 @@ const workLinks=p=>[
 ].filter(([url],n,arr)=>safe(url)&&arr.findIndex(t=>t[0]===url)===n)
 const linkLine=links=>links.map(([href,t])=>ext(href,t,'link')).join('')
 function zero(world){
- const atoms=world==='atoms',pub=world==='publications'
- if(atoms){
-  const molecule=tr('1-苯乙醇','1-Phenylethanol')
-  const title=tr('分子也有「左右手」。','Molecules have handedness, too.')
-  const question=tr('怎样用不对称催化，让反应偏爱其中一种构型？','How can asymmetric catalysis favor one mirror image over the other?')
-  return '<div class="zero handedness"><figure><svg viewBox="0 0 168 142" role="img" aria-label="'+esc(pairName())+'"><use href="#jh-p"/></svg><figcaption>'+molecule+'</figcaption></figure><div><strong>'+title+'</strong><p>'+question+'</p></div></div>'
- }
+ const pub=world==='publications'
  const art=pub?'<svg viewBox="0 0 126 116" aria-hidden="true"><g fill="var(--light)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path transform="rotate(-13 64 58)" d="M29 12h67v89H29Z"/><g transform="rotate(8 66 64)"><path fill="var(--base)" d="M35 14h49l18 18v75H35Z"/><path d="M84 14v18h18M47 75h43M47 86h31M50 46l10-6 10 6v12l-10 6-10-6ZM70 46l9-5"/><circle cx="79" cy="41" r="4" fill="var(--warm)" stroke="none"/></g></g><use href="#jh-star" x="4" y="12" width="17" height="17"/></svg>':'<svg viewBox="0 0 168 142" aria-hidden="true"><use href="#jh-v"/></svg>'
  const title=pub?tr('论文与预印本','Papers & preprints'):tr('正在搭下一块积木。','Placing the next building block.')
  const hint=pub?tr('有新的出版物时，会按年份列在这里。','New publications will appear here by year.'):tr('作品整理好后，会放在这里。','New work will appear here as it’s ready.')
  return '<div class="zero">'+art+'<div><strong>'+title+'</strong><p>'+hint+'</p></div></div>'
+}
+function renderMolecule(){
+ const underline='<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9Q86-2 194 6Q182 6 169 11" stroke="currentColor" fill="none" stroke-width="3.6" stroke-linecap="round"/></svg>'
+ const zh='世界偏爱哪一只手？',en='Which hand does the universe favor?'
+ const lead=tr(zh,en),key=tr('哪一只手','Which hand')
+ $('big-question').innerHTML=lead.replace(key,'<span class="ink">'+key+underline+'</span>')
+ $('other-question').textContent=tr(en,zh)
+ $('other-question').lang=tr('en','zh-CN')
+ $('molecule-name').textContent=tr('沙利度胺','Thalidomide')
+ $('spin-control').setAttribute('aria-label',pairName()+tr('，旋转角度',' · Rotation in degrees'))
+ $('spin-hint').textContent=tr('左右拖动分子','Drag to rotate')
 }
 function renderProjects(world){
  const alt=world==='bits'?'atoms':'bits'
@@ -1773,7 +1960,7 @@ function renderProjects(world){
   const links=workLinks(p)
   const name=links.length?ext(links[0][0],val(p.title),'','work-name'):tx(p.title)
   return '<article class="work" id="work-'+esc(p.id)+'"><h2>'+name+'</h2><p>'+tx(p.summary)+'</p><div class="link-row">'+linkLine(links)+'</div></article>'
- }).join('')||zero(world)
+ }).join('')||(world==='atoms'?'':zero(world))
 }
 const papers=sorted(data.publications)
 const paperStatus=p=>p.status==='preprint'?tr('预印本','Preprint'):tr('已发表','Published')
@@ -1826,7 +2013,7 @@ function render(){
  $('navigation').setAttribute('aria-label',tr('主导航','Main navigation'))
  $('navigation').innerHTML=[['cv','cv'],['publications','publications'],['milestones','journal']].map(([href,key])=>'<a href="#'+href+'" data-page="'+key+'">'+pageName(key)+'</a>').join('')
  const keep=[...document.querySelectorAll('details[open]')].map(el=>el.id)
- renderHome();renderJournal(keep);renderPublications();renderCV();theme()
+ renderHome();renderMolecule();renderJournal(keep);renderPublications();renderCV();theme()
  show(page)
 }
 function show(next){
@@ -1840,6 +2027,7 @@ function show(next){
  setEncore(next==='home')
  $('journal').hidden=next!=='journal'
  $('projects').hidden=!isWorld
+ passMotion.scene(next==='atoms',lang==='zh')
  $('publications').hidden=next!=='publications'
  for(const a of $('navigation').children){
   if(page===a.dataset.page)a.setAttribute('aria-current','page')
